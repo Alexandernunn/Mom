@@ -4,6 +4,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { ApplicationDialog } from "@/components/ApplicationDialog";
 import { AnimatedBackground } from "@/components/AnimatedBackground";
 import { FancyButton } from "@/components/FancyButton";
+import { PrismaticBurst } from "@/components/PrismaticBurst";
 
 export default function Home() {
   const fadeInUp = {
@@ -80,13 +81,17 @@ export default function Home() {
             className="order-2 md:order-1"
           >
             {/* Unsplash minimalist architecture/texture */}
-            <div className="aspect-[3/4] overflow-hidden bg-white/5 relative group">
-              <img 
-                src="https://images.unsplash.com/photo-1493606274436-5388c42289eb?q=80&w=2600&auto=format&fit=crop" 
-                alt="Minimalist Architecture" 
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80"
+            <div className="aspect-[3/4] overflow-hidden bg-[#050505] relative">
+              <PrismaticBurst
+                animationType="rotate3d"
+                intensity={1.4}
+                speed={0.35}
+                distort={0.8}
+                rayCount={20}
+                mixBlendMode="lighten"
+                colors={['#C9A24D', '#6B0F1A', '#F6F1EB', '#050505']}
+                hoverDampness={0.3}
               />
-              <div className="absolute inset-0 bg-[#0E0E0E]/20" />
             </div>
           </motion.div>
           
