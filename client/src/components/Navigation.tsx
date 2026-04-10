@@ -14,14 +14,14 @@ export function Navigation() {
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0E0E0E]/80 backdrop-blur-md border-b border-white/5">
-      <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-6">
+      <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col items-center gap-3">
         <Link href="/">
           <span className="text-xl font-serif font-bold tracking-widest cursor-pointer text-[#F6F1EB] hover:text-[#C9A24D] transition-colors">
             EPIX ERA
           </span>
         </Link>
 
-        <div className="flex items-center gap-4 sm:gap-6 md:gap-12 overflow-x-auto">
+        <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
           {navLinks.map((link) => (
             <Link key={link.href} href={link.href}>
               <span className={cn(
