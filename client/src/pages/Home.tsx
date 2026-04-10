@@ -20,7 +20,6 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-[#0E0E0E] relative">
       <AnimatedBackground />
-      
       {/* Hero Section */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
@@ -35,8 +34,7 @@ export default function Home() {
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-[#6B0F1A]/20 via-transparent to-transparent z-10" />
         </div>
       </section>
-
-      <section className="py-32 bg-[#0E0E0E] relative overflow-hidden">
+      <section className="py-32 relative overflow-hidden bg-[#050505]">
         <div className="container max-w-7xl mx-auto px-6 relative z-20">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 
@@ -98,7 +96,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* What You Do */}
       <section className="py-32 bg-[#050505] border-y border-white/5">
         <div className="container max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
@@ -140,7 +137,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* The Offer */}
       <section className="py-32 bg-[#0E0E0E]">
         <div className="container max-w-5xl mx-auto px-6">
@@ -183,7 +179,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
     </div>
   );
 }
