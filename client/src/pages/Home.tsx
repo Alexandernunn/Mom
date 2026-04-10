@@ -1,15 +1,12 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { useRef, useState } from "react";
-import { ArrowRight, Check, Pause, Play } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { ApplicationDialog } from "@/components/ApplicationDialog";
 import { AnimatedBackground } from "@/components/AnimatedBackground";
 import { FancyButton } from "@/components/FancyButton";
 import visionVideo from "@assets/7ae907db8c5cb54c30d28de890ed9e33_720w_1775814283039.mp4";
 
 export default function Home() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [paused, setPaused] = useState(false);
   const fadeInUp = {
     hidden: { opacity: 0, y: 30 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } }
@@ -39,69 +36,68 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-32 bg-[#0E0E0E] relative">
-        <div className="container relative z-20 px-6 text-center">
-          <motion.div initial="hidden" animate="visible" variants={stagger}>
-            <motion.span variants={fadeInUp} className="block text-[#C9A24D] tracking-[0.3em] text-sm uppercase mb-6">
-              Welcome to The Epix Era™
-            </motion.span>
+      <section className="py-32 bg-[#0E0E0E] relative overflow-hidden">
+        <div className="container max-w-7xl mx-auto px-6 relative z-20">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 
-            <motion.h1 variants={fadeInUp} className="font-serif text-5xl md:text-7xl lg:text-8xl font-medium leading-tight mb-8">
-              Designing life <br />
-              <span className="italic text-[#F6F1EB]/90">as an experience.</span>
-            </motion.h1>
+            {/* Text side */}
+            <motion.div
+              initial="hidden"
+              animate="visible"
+              variants={stagger}
+              className="text-left"
+            >
+              <motion.span variants={fadeInUp} className="block text-[#C9A24D] tracking-[0.3em] text-sm uppercase mb-6">
+                Welcome to The Epix Era™
+              </motion.span>
 
-            <motion.p variants={fadeInUp} className="text-lg md:text-xl text-[#F6F1EB]/70 max-w-2xl mx-auto font-light mb-12">
-              For women entering their next chapter. Not a pivot. A masterpiece.
-            </motion.p>
+              <motion.h1 variants={fadeInUp} className="font-serif text-5xl md:text-6xl lg:text-7xl font-medium leading-tight mb-8">
+                Designing life <br />
+                <span className="italic text-[#F6F1EB]/90">as an experience.</span>
+              </motion.h1>
 
-            <motion.div variants={fadeInUp} className="flex flex-col md:flex-row gap-6 justify-center items-center mb-16">
-              <Link href="/experiences">
-                <FancyButton variant="primary" showArrow data-testid="button-enter-era">
-                  Enter Your Epix Era
-                </FancyButton>
-              </Link>
-              <ApplicationDialog
-                trigger={
-                  <FancyButton variant="outline" data-testid="button-book-experience">
-                    Book an Experience
+              <motion.p variants={fadeInUp} className="text-lg text-[#F6F1EB]/70 max-w-md font-light mb-12 leading-relaxed">
+                For women entering their next chapter. Not a pivot. A masterpiece.
+              </motion.p>
+
+              <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-5">
+                <Link href="/experiences">
+                  <FancyButton variant="primary" showArrow data-testid="button-enter-era">
+                    Enter Your Epix Era
                   </FancyButton>
-                }
-              />
+                </Link>
+                <ApplicationDialog
+                  trigger={
+                    <FancyButton variant="outline" data-testid="button-book-experience">
+                      Book an Experience
+                    </FancyButton>
+                  }
+                />
+              </motion.div>
             </motion.div>
 
+            {/* Video side */}
             <motion.div
-              variants={fadeInUp}
-              className="relative group cursor-pointer mx-auto"
-              style={{ width: 720, maxWidth: "100%" }}
-              onMouseEnter={() => { videoRef.current?.pause(); setPaused(true); }}
-              onMouseLeave={() => { videoRef.current?.play(); setPaused(false); }}
-              onClick={() => {
-                if (paused) { videoRef.current?.play(); setPaused(false); }
-                else { videoRef.current?.pause(); setPaused(true); }
-              }}
+              initial={{ opacity: 0, x: 60 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 1, ease: "easeOut", delay: 0.3 }}
+              className="relative"
               data-testid="container-vision-video"
             >
+              <div className="absolute -inset-px rounded-sm bg-gradient-to-br from-[#C9A24D]/20 via-transparent to-[#6B0F1A]/20 blur-xl" />
+              <div className="absolute inset-0 rounded-sm ring-1 ring-white/10" />
               <video
-                ref={videoRef}
                 src={visionVideo}
                 autoPlay
                 loop
                 muted
                 playsInline
                 data-testid="video-vision"
-                className="w-full h-auto rounded-sm object-cover"
+                className="relative w-full h-auto rounded-sm object-cover"
               />
-              <div className={`absolute inset-0 flex items-center justify-center transition-opacity duration-300 ${paused ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}>
-                <div className="w-14 h-14 rounded-full bg-black/60 border border-white/20 flex items-center justify-center backdrop-blur-sm">
-                  {paused
-                    ? <Play className="w-5 h-5 text-white ml-1" />
-                    : <Pause className="w-5 h-5 text-white" />
-                  }
-                </div>
-              </div>
             </motion.div>
-          </motion.div>
+
+          </div>
         </div>
       </section>
 
