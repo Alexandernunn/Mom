@@ -33,15 +33,17 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-b from-[#0E0E0E]/60 via-transparent to-[#0E0E0E] z-10" />
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-[#6B0F1A]/20 via-transparent to-transparent z-10" />
         </div>
+      </section>
 
+      <section className="py-32 bg-[#0E0E0E] relative">
         <div className="container relative z-20 px-6 text-center">
           <motion.div initial="hidden" animate="visible" variants={stagger}>
             <motion.span variants={fadeInUp} className="block text-[#C9A24D] tracking-[0.3em] text-sm uppercase mb-6">
               Welcome to The Epix Era™
             </motion.span>
-            
+
             <motion.h1 variants={fadeInUp} className="font-serif text-5xl md:text-7xl lg:text-8xl font-medium leading-tight mb-8">
-              Designing life <br/>
+              Designing life <br />
               <span className="italic text-[#F6F1EB]/90">as an experience.</span>
             </motion.h1>
 
@@ -55,7 +57,7 @@ export default function Home() {
                   Enter Your Epix Era
                 </FancyButton>
               </Link>
-              <ApplicationDialog 
+              <ApplicationDialog
                 trigger={
                   <FancyButton variant="outline" data-testid="button-book-experience">
                     Book an Experience
@@ -63,24 +65,6 @@ export default function Home() {
                 }
               />
             </motion.div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* The Shift */}
-      <section className="py-32 bg-[#0E0E0E] relative">
-        <div className="container max-w-4xl mx-auto px-6 text-center">
-          <motion.div 
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="font-serif text-4xl md:text-5xl mb-8">You’re not lost. <br/>You’re between chapters.</h2>
-            <div className="w-24 h-px bg-[#C9A24D] mx-auto mb-8" />
-            <p className="text-xl leading-relaxed text-[#F6F1EB]/80 font-light">
-              The old playbook doesn't work anymore. You've achieved the success, ticked the boxes, and yet there's a quiet whisper asking for <i>more</i>. Not more stuff. More depth. More feeling. More <span className="text-[#C9A24D]">you</span>.
-            </p>
           </motion.div>
         </div>
       </section>
