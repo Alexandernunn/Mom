@@ -84,8 +84,6 @@ export default function Home() {
               className="relative"
               data-testid="container-vision-video"
             >
-              <div className="absolute -inset-px rounded-sm bg-gradient-to-br from-[#C9A24D]/20 via-transparent to-[#6B0F1A]/20 blur-xl" />
-              <div className="absolute inset-0 rounded-sm ring-1 ring-white/10" />
               <video
                 src={visionVideo}
                 autoPlay
