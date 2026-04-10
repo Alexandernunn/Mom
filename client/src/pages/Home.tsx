@@ -55,7 +55,7 @@ export default function Home() {
               For women entering their next chapter. Not a pivot. A masterpiece.
             </motion.p>
 
-            <motion.div variants={fadeInUp} className="flex flex-col md:flex-row gap-6 justify-center items-center">
+            <motion.div variants={fadeInUp} className="flex flex-col md:flex-row gap-6 justify-center items-center mb-16">
               <Link href="/experiences">
                 <FancyButton variant="primary" showArrow data-testid="button-enter-era">
                   Enter Your Epix Era
@@ -68,6 +68,38 @@ export default function Home() {
                   </FancyButton>
                 }
               />
+            </motion.div>
+
+            <motion.div
+              variants={fadeInUp}
+              className="relative group cursor-pointer mx-auto"
+              style={{ width: 720, maxWidth: "100%" }}
+              onMouseEnter={() => { videoRef.current?.pause(); setPaused(true); }}
+              onMouseLeave={() => { videoRef.current?.play(); setPaused(false); }}
+              onClick={() => {
+                if (paused) { videoRef.current?.play(); setPaused(false); }
+                else { videoRef.current?.pause(); setPaused(true); }
+              }}
+              data-testid="container-vision-video"
+            >
+              <video
+                ref={videoRef}
+                src={visionVideo}
+                autoPlay
+                loop
+                muted
+                playsInline
+                data-testid="video-vision"
+                className="w-full h-auto rounded-sm object-cover"
+              />
+              <div className={`absolute inset-0 flex items-center justify-center transition-opacity duration-300 ${paused ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}>
+                <div className="w-14 h-14 rounded-full bg-black/60 border border-white/20 flex items-center justify-center backdrop-blur-sm">
+                  {paused
+                    ? <Play className="w-5 h-5 text-white ml-1" />
+                    : <Pause className="w-5 h-5 text-white" />
+                  }
+                </div>
+              </div>
             </motion.div>
           </motion.div>
         </div>
@@ -158,56 +190,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Globe & Pinterest Mood Board */}
-      <section className="py-32 bg-[#050505] border-t border-white/5">
-        <div className="container max-w-5xl mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <span className="text-[#C9A24D] uppercase tracking-[0.3em] text-sm block mb-4">The Vision</span>
-            <h2 className="font-serif text-4xl md:text-5xl">A world without limits.</h2>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9 }}
-            viewport={{ once: true }}
-            className="relative group cursor-pointer mx-auto"
-            style={{ width: 720, maxWidth: "100%" }}
-            onMouseEnter={() => { videoRef.current?.pause(); setPaused(true); }}
-            onMouseLeave={() => { videoRef.current?.play(); setPaused(false); }}
-            onClick={() => {
-              if (paused) { videoRef.current?.play(); setPaused(false); }
-              else { videoRef.current?.pause(); setPaused(true); }
-            }}
-            data-testid="container-vision-video"
-          >
-            <video
-              ref={videoRef}
-              src={visionVideo}
-              autoPlay
-              loop
-              muted
-              playsInline
-              data-testid="video-vision"
-              className="w-full h-auto rounded-sm object-cover"
-            />
-            <div className={`absolute inset-0 flex items-center justify-center transition-opacity duration-300 ${paused ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}>
-              <div className="w-14 h-14 rounded-full bg-black/60 border border-white/20 flex items-center justify-center backdrop-blur-sm">
-                {paused
-                  ? <Play className="w-5 h-5 text-white ml-1" />
-                  : <Pause className="w-5 h-5 text-white" />
-                }
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
     </div>
   );
 }
