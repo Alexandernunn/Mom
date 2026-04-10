@@ -23,8 +23,15 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0E0E0E]/80 via-transparent to-[#0E0E0E] z-10" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-[#6B0F1A]/20 via-transparent to-transparent z-0" />
+          <iframe
+            src="https://p.superdesign.dev/draft/34f048ec-7743-4724-a5d3-dd44b6b01058"
+            className="absolute inset-0 w-full h-full border-0 pointer-events-none"
+            style={{ zIndex: 0 }}
+            allow="autoplay"
+            title="Hero Background"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0E0E0E]/60 via-transparent to-[#0E0E0E] z-10" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-[#6B0F1A]/20 via-transparent to-transparent z-10" />
         </div>
 
         <div className="container relative z-20 px-6 text-center">
