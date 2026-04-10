@@ -4,6 +4,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { ApplicationDialog } from "@/components/ApplicationDialog";
 import { AnimatedBackground } from "@/components/AnimatedBackground";
 import { FancyButton } from "@/components/FancyButton";
+import globeImage from "@assets/image_1775813417227.png";
 
 export default function Home() {
   const fadeInUp = {
@@ -150,6 +151,58 @@ export default function Home() {
                 Start The Reset — $97
               </FancyButton>
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Globe & Pinterest Mood Board */}
+      <section className="py-32 bg-[#050505] border-t border-white/5">
+        <div className="container max-w-5xl mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <span className="text-[#C9A24D] uppercase tracking-[0.3em] text-sm block mb-4">The Vision</span>
+            <h2 className="font-serif text-4xl md:text-5xl">A world without limits.</h2>
+          </motion.div>
+
+          <div className="flex flex-col md:flex-row items-center justify-center gap-10">
+            <motion.div
+              initial={{ opacity: 0, x: -40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8 }}
+              viewport={{ once: true }}
+              className="w-full md:w-auto flex-shrink-0"
+            >
+              <img
+                src={globeImage}
+                alt="Illuminated Globe"
+                data-testid="img-globe"
+                className="w-[345px] h-[445px] object-cover rounded-sm"
+              />
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8 }}
+              viewport={{ once: true }}
+              className="flex-shrink-0"
+            >
+              <iframe
+                src="https://assets.pinterest.com/ext/embed.html?id=112941903153181952"
+                height="445"
+                width="345"
+                frameBorder="0"
+                scrolling="no"
+                title="Pinterest Mood Board"
+                data-testid="iframe-pinterest"
+                className="rounded-sm"
+              />
+            </motion.div>
           </div>
         </div>
       </section>
