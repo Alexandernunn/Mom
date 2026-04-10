@@ -1,12 +1,15 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { ArrowRight, Check } from "lucide-react";
+import { useRef, useState } from "react";
+import { ArrowRight, Check, Pause, Play } from "lucide-react";
 import { ApplicationDialog } from "@/components/ApplicationDialog";
 import { AnimatedBackground } from "@/components/AnimatedBackground";
 import { FancyButton } from "@/components/FancyButton";
-import globeImage from "@assets/image_1775813417227.png";
+import visionVideo from "@assets/7ae907db8c5cb54c30d28de890ed9e33_720w_1775814283039.mp4";
 
 export default function Home() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [paused, setPaused] = useState(false);
   const fadeInUp = {
     hidden: { opacity: 0, y: 30 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } }
@@ -169,41 +172,40 @@ export default function Home() {
             <h2 className="font-serif text-4xl md:text-5xl">A world without limits.</h2>
           </motion.div>
 
-          <div className="flex flex-col md:flex-row items-center justify-center gap-10">
-            <motion.div
-              initial={{ opacity: 0, x: -40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-              className="w-full md:w-auto flex-shrink-0"
-            >
-              <img
-                src={globeImage}
-                alt="Illuminated Globe"
-                data-testid="img-globe"
-                className="w-[345px] h-[445px] object-cover rounded-sm"
-              />
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-              className="flex-shrink-0"
-            >
-              <iframe
-                src="https://assets.pinterest.com/ext/embed.html?id=112941903153181952"
-                height="445"
-                width="345"
-                frameBorder="0"
-                scrolling="no"
-                title="Pinterest Mood Board"
-                data-testid="iframe-pinterest"
-                className="rounded-sm"
-              />
-            </motion.div>
-          </div>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.9 }}
+            viewport={{ once: true }}
+            className="relative group cursor-pointer mx-auto"
+            style={{ width: 720, maxWidth: "100%" }}
+            onMouseEnter={() => { videoRef.current?.pause(); setPaused(true); }}
+            onMouseLeave={() => { videoRef.current?.play(); setPaused(false); }}
+            onClick={() => {
+              if (paused) { videoRef.current?.play(); setPaused(false); }
+              else { videoRef.current?.pause(); setPaused(true); }
+            }}
+            data-testid="container-vision-video"
+          >
+            <video
+              ref={videoRef}
+              src={visionVideo}
+              autoPlay
+              loop
+              muted
+              playsInline
+              data-testid="video-vision"
+              className="w-full h-auto rounded-sm object-cover"
+            />
+            <div className={`absolute inset-0 flex items-center justify-center transition-opacity duration-300 ${paused ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}>
+              <div className="w-14 h-14 rounded-full bg-black/60 border border-white/20 flex items-center justify-center backdrop-blur-sm">
+                {paused
+                  ? <Play className="w-5 h-5 text-white ml-1" />
+                  : <Pause className="w-5 h-5 text-white" />
+                }
+              </div>
+            </div>
+          </motion.div>
         </div>
       </section>
     </div>
