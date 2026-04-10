@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { ApplicationDialog } from "@/components/ApplicationDialog";
-import { AnimatedBackground } from "@/components/AnimatedBackground";
+import { ExperiencesBackground } from "@/components/ExperiencesBackground";
 import { FancyButton } from "@/components/FancyButton";
 import { Button } from "@/components/ui/button";
 
@@ -31,7 +31,7 @@ const experiences = [
 export default function Experiences() {
   return (
     <div className="min-h-screen bg-[#0E0E0E] pt-32 pb-20 relative">
-      <AnimatedBackground />
+      <ExperiencesBackground />
       <div className="container mx-auto px-6 relative z-10">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
