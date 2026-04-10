@@ -294,11 +294,11 @@ export function PrismaticBurst({
     };
 
     let ro: ResizeObserver | null = null;
-    if ('ResizeObserver' in window) {
+    if (typeof ResizeObserver !== 'undefined') {
       ro = new ResizeObserver(resize);
       ro.observe(container);
     } else {
-      window.addEventListener('resize', resize);
+      (globalThis as unknown as Window).addEventListener('resize', resize);
     }
     resize();
 
@@ -356,7 +356,7 @@ export function PrismaticBurst({
       cancelAnimationFrame(raf);
       container.removeEventListener('pointermove', onPointer);
       ro?.disconnect();
-      if (!ro) window.removeEventListener('resize', resize);
+      if (!ro) (globalThis as unknown as Window).removeEventListener('resize', resize);
       io?.disconnect();
       try {
         if (container && gl.canvas) container.removeChild(gl.canvas);
