@@ -33,10 +33,10 @@ export default function About() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <span className="text-[#C9A24D] uppercase tracking-widest text-sm font-medium mb-4 block">The Philosophy</span>
+            <span className="text-[#C9A24D] uppercase tracking-widest text-sm font-medium mb-4 block">The Story</span>
             <h1 className="font-serif text-4xl md:text-6xl leading-tight">
-              I design experiences—<br/>
-              <span className="text-[#F6F1EB]/50">not lives that feel like obligations.</span>
+              This is my Epix Era.<br/>
+              <span className="text-[#F6F1EB]/50">A journey of taking my life back.</span>
             </h1>
           </motion.div>
         </div>
@@ -55,20 +55,32 @@ export default function About() {
             </div>
           </div>
 
-          <div className="md:col-span-7 space-y-8 text-lg font-light leading-relaxed text-[#F6F1EB]/80">
+          <div className="md:col-span-7 space-y-6 text-lg font-light leading-relaxed text-[#F6F1EB]/80">
             <p>
-              For years, I followed the script. I built the career, I nurtured the relationships, I maintained the image. But beneath the polished surface, I was drowning in "shoulds."
+              For years I was a wife, a mom, a girlfriend, a daughter, a sister, a friend… So much that somewhere along the way I forgot how to simply be <em>me</em>.
             </p>
             <p>
-              I realized that true luxury isn't about what you own—it's about how you experience your time. It's about autonomy. It's about the audacity to say no to the good so you can say yes to the <span className="text-[#C9A24D] italic">epix</span>.
+              Sometimes we get so caught up performing the roles attached to our titles that we forget who we were born to be. And when those titles are stripped away — we're left standing there trying to figure out who we are without them.
             </p>
             <p>
-              My work is dedicated to the woman who is ready to stop performing and start living. We don't just fix your schedule; we redesign your entire relationship with existence.
+              That's what happened to me. The titles that once carried so much weight in my life disappeared, and suddenly I felt lost… scared… hurt… and confused all at once.
+            </p>
+            <p>
+              But in that moment I made a decision. To rediscover myself. To grow. To learn who I am again — without the noise of titles.
+            </p>
+            <p>
+              This is my <span className="text-[#C9A24D] italic">Epix Era</span>. A journey of taking my life back and becoming the woman God created me to be.
+            </p>
+            <p>
+              So I made a bold choice — I'm exploring five countries on my own, moving at my own pace, reconnecting with the little girl inside me and discovering who she always dreamed of becoming.
+            </p>
+            <p>
+              And guess what? I'm taking you with me.
             </p>
 
             <div className="pt-8 border-t border-white/10">
-              <h3 className="font-serif text-2xl text-white mb-2">Join me in the arena.</h3>
-              <p className="text-sm text-[#F6F1EB]/60">Founder, The Epix Era™</p>
+              <h3 className="font-serif text-2xl text-white mb-2">Get ready for the ride.</h3>
+              <p className="text-sm text-[#F6F1EB]/60">Founder, The Epix Era™ · 5 Country Reinvention Series</p>
             </div>
           </div>
         </div>
