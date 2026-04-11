@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Epix Era | Transform. Travel. Thrive.</title>
+  <meta name="description" content="Luxury lifestyle coaching for women ready to transform, travel, thrive, and step into their next era with clarity, confidence, and freedom." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #060606;
+      --bg-soft: #0d0d0d;
+      --bg-card: rgba(255,255,255,0.035);
+      --text: #f7f0e8;
+      --muted: #d9ccbc;
+      --soft: #b7a898;
+      --gold: #d8bc84;
+      --gold-deep: #b89152;
+      --line: rgba(216, 188, 132, 0.18);
+      --shadow: 0 18px 40px rgba(0,0,0,0.28);
+      --radius: 26px;
+      --max: 1240px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(var(--max), calc(100% - 2.5rem));
+      margin: 0 auto;
+    }
+
+    .section { padding: 92px 0; }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      font-size: 0.8rem;
+      margin-bottom: 14px;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Cormorant Garamond', serif;
+      line-height: 1.05;
+      font-weight: 600;
+    }
+
+    h1 { font-size: clamp(3.25rem, 7.5vw, 6.5rem); }
+    h2 { font-size: clamp(2.5rem, 4.6vw, 4.2rem); margin-bottom: 18px; }
+    h3 { font-size: clamp(1.8rem, 2.8vw, 2.5rem); }
+    p.lead {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 760px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 26px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold-deep), var(--gold));
+      color: #101010;
+    }
+    .btn-secondary {
+      background: transparent;
+      border-color: rgba(216,188,132,0.45);
+      color: var(--text);
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.03);
+      border-color: var(--line);
+      color: var(--text);
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(6,6,6,0.76);
+      border-bottom: 1px solid rgba(216,188,132,0.1);
+    }
+
+    .nav-inner {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand strong {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.02em;
+    }
+
+    .brand span {
+      color: var(--soft);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 94vh;
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(circle at top right, rgba(216,188,132,0.12), transparent 26%),
+        linear-gradient(180deg, rgba(0,0,0,0.3), rgba(0,0,0,0.75));
+    }
+
+    .hero::before,
+    .cta-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+      background-size: 52px 52px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.6), transparent 80%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-copy p { margin-top: 20px; }
+
+    .hero-card {
+      padding: 34px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.02));
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card h3 { margin-bottom: 14px; }
+    .hero-card p { color: var(--muted); margin-bottom: 18px; }
+
+    .bullet-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .bullet-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--gold);
+    }
+
+    .intro-strip {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .strip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .strip-box {
+      padding: 26px 0;
+      text-align: center;
+    }
+
+    .strip-box strong {
+      display: block;
+      color: var(--gold);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      margin-bottom: 4px;
+    }
+
+    .strip-box span {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .about-grid,
+    .story-grid,
+    .contact-grid,
+    .reset-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 34px;
+      align-items: start;
+    }
+
+    .panel,
+    .offer-card,
+    .quote-card,
+    .contact-card,
+    .waitlist-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .panel { padding: 34px; }
+    .panel p + p { margin-top: 16px; color: var(--muted); }
+    .panel p { color: var(--muted); }
+
+    .signature-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: var(--text);
+      margin-top: 18px;
+    }
+
+    .section-head {
+      max-width: 860px;
+      margin-bottom: 40px;
+    }
+
+    .section-head p { color: var(--muted); font-size: 1.06rem; }
+
+    .offers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(290px, 1fr));
+      gap: 28px;
+    }
+
+    .offer-card { padding: 30px; }
+    .offer-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .offer-label {
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.74rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .price-block {
+      text-align: right;
+      min-width: 120px;
+    }
+
+    .price-block strong {
+      display: block;
+      color: var(--gold);
+      font-size: 1.1rem;
+    }
+
+    .price-block span { color: var(--soft); font-size: 0.9rem; }
+    .offer-card p { color: var(--muted); margin: 14px 0 18px; }
+
+    .offer-footer {
+      margin-top: 22px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .subtle-note {
+      margin-top: 26px;
+      color: var(--soft);
+      font-size: 0.95rem;
+    }
+
+    .reset-grid .panel h3,
+    .story-grid .panel h3,
+    .contact-card h3,
+    .waitlist-card h3 { margin-bottom: 14px; }
+
+    .steps {
+      display: grid;
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .step {
+      padding: 20px 22px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: rgba(255,255,255,0.02);
+    }
+
+    .step strong {
+      color: var(--gold);
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .quote-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .quote-card { padding: 28px; }
+    .quote-card p {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 16px;
+    }
+
+    .quote-card strong {
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .quote-card span {
+      display: block;
+      color: var(--soft);
+      font-size: 0.88rem;
+      margin-top: 4px;
+    }
+
+    .cta-banner {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(184,145,82,0.18), rgba(255,255,255,0.04));
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cta-inner {
+      position: relative;
+      text-align: center;
+      padding: 80px 0;
+    }
+
+    .cta-inner p {
+      color: var(--muted);
+      max-width: 760px;
+      margin: 0 auto;
+      font-size: 1.06rem;
+    }
+
+    .waitlist-card,
+    .contact-card { padding: 32px; }
+    .mini-form {
+      display: grid;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      background: rgba(255,255,255,0.03);
+      color: var(--text);
+      border: 1px solid rgba(216,188,132,0.16);
+      border-radius: 16px;
+      padding: 16px 18px;
+      font: inherit;
+    }
+
+    textarea { min-height: 140px; resize: vertical; }
+    input::placeholder,
+    textarea::placeholder { color: #9e9184; }
+
+    .contact-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .contact-list li {
+      color: var(--muted);
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .contact-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+    }
+
+    footer {
+      padding: 28px 0 40px;
+      border-top: 1px solid rgba(216,188,132,0.1);
+      color: var(--soft);
+      font-size: 0.9rem;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .about-grid,
+      .story-grid,
+      .contact-grid,
+      .reset-grid,
+      .offers-grid,
+      .quote-grid,
+      .strip-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero { min-height: auto; padding: 50px 0 70px; }
+    }
+
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .section { padding: 74px 0; }
+      .hero-card,
+      .panel,
+      .offer-card,
+      .quote-card,
+      .waitlist-card,
+      .contact-card { padding: 24px; }
+      .offer-top { flex-direction: column; }
+      .price-block { text-align: left; }
+      .btn-row { flex-direction: column; }
+      .btn { width: 100%; }
+      h1 { font-size: 3.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <strong>The Epix Era</strong>
+        <span>Transform. Travel. Thrive.</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#offers">Coaching</a>
+        <a href="#reset">Reset</a>
+        <a href="#abroad">Move Abroad</a>
+        <a href="#waitlist">Group Trips</a>
+        <a href="#contact">Contact</a>
+        <a href="#book" class="btn btn-primary">Book Now</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Luxury Lifestyle Coaching</span>
+        <h1>Step into the woman your next life requires.</h1>
+        <p class="lead">
+          The Epix Era is for the woman who is ready to reset her life, shift her mindset,
+          travel bigger, and stop shrinking inside a life that no longer fits. Through luxury-style
+          coaching, reinvention guidance, and moving abroad support, you get the clarity and confidence
+          to make bold, beautiful moves.
+        </p>
+        <div class="btn-row" id="book">
+          <a href="YOUR_MAIN_BOOKING_LINK_HERE" class="btn btn-primary">Book Your Epix Era Session</a>
+          <a href="#offers" class="btn btn-secondary">Explore the Coaching Suite</a>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <span class="eyebrow">Inside the Experience</span>
+        <h3>Your reset starts here</h3>
+        <p>
+          This is more than a call. This is a guided shift into clarity, confidence, freedom, and aligned next steps.
+        </p>
+        <ul class="bullet-list">
+          <li>Mindset coaching for your next chapter</li>
+          <li>Lifestyle reset strategy and self-reinvention support</li>
+          <li>Moving abroad and freedom-lifestyle guidance</li>
+          <li>Premium calls designed to activate action, not just inspiration</li>
+        </ul>
+        <div class="btn-row">
+          <a href="#contact" class="btn btn-ghost">Ask a Question</a>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <section class="intro-strip">
+    <div class="container strip-grid">
+      <div class="strip-box">
+        <strong>Reset</strong>
+        <span>For women ready to reinvent</span>
+      </div>
+      <div class="strip-box">
+        <strong>Travel</strong>
+        <span>For women craving freedom and expansion</span>
+      </div>
+      <div class="strip-box">
+        <strong>Thrive</strong>
+        <span>For women choosing their next era on purpose</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">About The Brand</span>
+        <h2>The Epix Era is a lifestyle movement for women becoming more.</h2>
+        <p>
+          This brand is rooted in transformation, luxury energy, reinvention, travel, and the courage to rebuild your life in a way that feels aligned, expansive, and deeply true to who you are becoming.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <div class="panel">
+          <h3>Who this is for</h3>
+          <p>
+            The woman who feels the shift. She knows she is meant for more than survival mode, more than routine, and more than living half-awake inside a version of life that no longer matches her spirit.
+          </p>
+          <p>
+            She may be navigating reinvention, an empty nester season, a desire to move abroad, a hunger for deeper confidence, or a need for a full personal reset. She is ready to stop delaying herself and start becoming.
+          </p>
+          <div class="signature-quote">“Your next era begins the moment you stop abandoning yourself.”</div>
+        </div>
+
+        <div class="panel">
+          <h3>What I help you do</h3>
+          <ul class="bullet-list">
+            <li>Clarify your next chapter and stop circling the life you want</li>
+            <li>Shift your mindset so you can move with more confidence and direction</li>
+            <li>Explore travel, reinvention, and moving abroad from a freedom-first perspective</li>
+            <li>Build a lifestyle that feels elevated, intentional, and true to your vision</li>
+          </ul>
+          <div class="btn-row">
+            <a href="YOUR_MAIN_BOOKING_LINK_HERE" class="btn btn-primary">Start Your Transformation</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="offers">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Coaching Calls</span>
+        <h2>Your coaching suite, designed for clarity, reinvention, and bold next moves.</h2>
+        <p>
+          Each call meets a different season of your journey. Start small with clarity, go deeper with reinvention, or step into a freedom-based plan for life abroad.
+        </p>
+      </div>
+
+      <div class="offers-grid">
+        <article class="offer-card">
+          <span class="offer-label">Discovery</span>
+          <div class="offer-top">
+            <div>
+              <h3>Meet &amp; Greet</h3>
+            </div>
+            <div class="price-block">
+              <strong>$30</strong>
+              <span>15 minutes</span>
+            </div>
+          </div>
+          <p>
+            For the woman who is on the fence about starting her lifestyle transformation journey and wants clarity on whether this is her right next move.
+          </p>
+          <ul class="bullet-list">
+            <li>A quick but intentional conversation about where you are right now</li>
+            <li>Clarity on what may be keeping you stuck or hesitant</li>
+            <li>Insight into whether The Epix Era path fits your current season</li>
+            <li>Personalized guidance on what to book next</li>
+          </ul>
+          <div class="offer-footer">
+            <a href="YOUR_MEET_GREET_BOOKING_LINK" class="btn btn-primary">Book Meet &amp; Greet</a>
+          </div>
+        </article>
+
+        <article class="offer-card">
+          <span class="offer-label">Mindset Reset</span>
+          <div class="offer-top">
+            <div>
+              <h3>Mindset Shift Call</h3>
+            </div>
+            <div class="price-block">
+              <strong>$75</strong>
+              <span>30 minutes</span>
+            </div>
+          </div>
+          <p>
+            For the woman who wants more, but knows her mindset, fear, or overthinking is slowing her down.
+          </p>
+          <ul class="bullet-list">
+            <li>Focused coaching around entering your Epix Era with intention</li>
+            <li>Guidance on the beliefs, habits, and patterns that need to shift</li>
+            <li>Support identifying what should be added for a smoother transition</li>
+            <li>Confidence-building clarity around your next chapter</li>
+          </ul>
+          <div class="offer-footer">
+            <a href="YOUR_MINDSET_BOOKING_LINK" class="btn btn-primary">Book Mindset Shift</a>
+          </div>
+        </article>
+
+        <article class="offer-card">
+          <span class="offer-label">Signature Session</span>
+          <div class="offer-top">
+            <div>
+              <h3>Epix Era Deep Dive</h3>
+            </div>
+            <div class="price-block">
+              <strong>$125</strong>
+              <span>60 minutes</span>
+            </div>
+          </div>
+          <p>
+            For the woman who is serious about transformation and ready for a deeper conversation around reinvention, direction, and her next-level life.
+          </p>
+          <ul class="bullet-list">
+            <li>A personalized deep-dive into your current life and next chapter</li>
+            <li>Support identifying what needs to be released, rebuilt, and reimagined</li>
+            <li>Guidance around alignment, confidence, and lifestyle elevation</li>
+            <li>Strategic next steps tailored to your goals and vision</li>
+          </ul>
+          <div class="offer-footer">
+            <a href="YOUR_DEEP_DIVE_BOOKING_LINK" class="btn btn-primary">Book Deep Dive</a>
+          </div>
+        </article>
+
+        <article class="offer-card" id="abroad">
+          <span class="offer-label">Freedom Lifestyle</span>
+          <div class="offer-top">
+            <div>
+              <h3>Moving Abroad Coaching Call</h3>
+            </div>
+            <div class="price-block">
+              <strong>$111</strong>
+              <span>60 minutes</span>
+            </div>
+          </div>
+          <p>
+            For the woman dreaming about leaving, relocating, traveling long-term, or creating a more freedom-based lifestyle abroad.
+          </p>
+          <ul class="bullet-list">
+            <li>Destination clarity based on lifestyle, budget, and goals</li>
+            <li>Guidance around realistic expectations and preparation</li>
+            <li>Support on first steps, planning priorities, and freedom mindset</li>
+            <li>A practical starting point so the vision feels real, not overwhelming</li>
+          </ul>
+          <div class="offer-footer">
+            <a href="YOUR_MOVING_ABROAD_BOOKING_LINK" class="btn btn-primary">Book Moving Abroad</a>
+          </div>
+        </article>
+      </div>
+
+      <p class="subtle-note">
+        Not sure where to begin? Start with the Meet &amp; Greet and get personalized guidance on your best next step.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="reset">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Epix Era Reset</span>
+        <h2>Your reset is not random. It is the intentional rebuilding of your life.</h2>
+        <p>
+          The Epix Era Reset is for women who are ready to release what no longer fits, shift their internal world, and create a more powerful external life.
+        </p>
+      </div>
+
+      <div class="reset-grid">
+        <div class="panel">
+          <h3>What an Epix Era Reset helps you do</h3>
+          <ul class="bullet-list">
+            <li>Release fear, confusion, and versions of you that no longer align</li>
+            <li>Reconnect to your confidence, identity, and personal power</li>
+            <li>Gain direction around lifestyle, travel, purpose, and next steps</li>
+            <li>Create a clearer path toward a more expansive life</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h3>The Epix Era framework</h3>
+          <div class="steps">
+            <div class="step">
+              <strong>01 • Release</strong>
+              Let go of what is draining you, delaying you, or shrinking your next chapter.
+            </div>
+            <div class="step">
+              <strong>02 • Rebuild</strong>
+              Create a stronger internal foundation rooted in self-trust, vision, and intention.
+            </div>
+            <div class="step">
+              <strong>03 • Reinvent</strong>
+              Step into a lifestyle, identity, and future that reflects the woman you are becoming.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How It Works</span>
+        <h2>What to expect after booking</h2>
+        <p>
+          The experience is designed to feel simple, elevated, and supportive from the moment you book.
+        </p>
+      </div>
+
+      <div class="quote-grid">
+        <div class="quote-card">
+          <p><strong>01. Book your session</strong><br>Select the call that fits your season and lock in your spot.</p>
+        </div>
+        <div class="quote-card">
+          <p><strong>02. Receive your details</strong><br>You’ll get your confirmation, session information, and any prep needed.</p>
+        </div>
+        <div class="quote-card">
+          <p><strong>03. Show up ready</strong><br>Come open, honest, and willing to move differently than before.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <div class="container cta-inner">
+      <span class="eyebrow">The Epix Era</span>
+      <h2>Stop circling the life you want.</h2>
+      <p>
+        This is the moment you stop waiting for perfect timing and start choosing yourself with intention. Your next era begins when you decide it does.
+      </p>
+      <div class="btn-row" style="justify-content:center;">
+        <a href="YOUR_MAIN_BOOKING_LINK_HERE" class="btn btn-primary">Begin Your Reset</a>
+        <a href="#waitlist" class="btn btn-secondary">Join the Group Trip Waitlist</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Client Experience</span>
+        <h2>What your clients can feel on this page</h2>
+        <p>
+          These sample testimonials are placed here as design placeholders so your designer knows exactly where social proof should go.
+        </p>
+      </div>
+
+      <div class="quote-grid">
+        <div class="quote-card">
+          <p>“I got more clarity in one session than I had in months. I left feeling lighter, stronger, and finally ready to move.”</p>
+          <strong>Client Name</strong>
+          <span>Mindset Shift Call</span>
+        </div>
+        <div class="quote-card">
+          <p>“This wasn’t surface-level coaching. It helped me see the version of myself I had been avoiding, and now I finally have direction.”</p>
+          <strong>Client Name</strong>
+          <span>Epix Era Deep Dive</span>
+        </div>
+        <div class="quote-card">
+          <p>“The moving abroad session made the dream feel real. I left with clarity, confidence, and a plan I could actually start.”</p>
+          <strong>Client Name</strong>
+          <span>Moving Abroad Coaching Call</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="waitlist">
+    <div class="container story-grid">
+      <div class="panel">
+        <span class="eyebrow">Group Trip Waitlist</span>
+        <h2>Be first to know when The Epix Era group experiences launch.</h2>
+        <p>
+          These curated trips are for the woman who wants transformation, travel, beautiful surroundings, confidence-building experiences, and unforgettable energy with like-minded women.
+        </p>
+        <p>
+          Think luxury on a budget, content-worthy moments, soul expansion, and intentional experiences that feel as good as they look.
+        </p>
+      </div>
+
+      <div class="waitlist-card">
+        <h3>Join the waitlist</h3>
+        <p style="color: var(--muted);">
+          Use this section to collect names and emails from women who want first access to future trips, retreats, and curated Epix Era experiences.
+        </p>
+        <form class="mini-form">
+          <input type="text" placeholder="Your name" />
+          <input type="email" placeholder="Your email" />
+          <select>
+            <option>What are you most interested in?</option>
+            <option>Luxury group trips</option>
+            <option>Women’s reset retreats</option>
+            <option>International travel experiences</option>
+            <option>All of the above</option>
+          </select>
+          <button type="button" class="btn btn-primary">Join the Waitlist</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container contact-grid">
+      <div class="contact-card">
+        <span class="eyebrow">Contact</span>
+        <h2>Ready to work together?</h2>
+        <p style="color: var(--muted);">
+          Use this section for general inquiries, speaking opportunities, brand collaborations, or questions about which coaching offer is the right fit.
+        </p>
+        <ul class="contact-list">
+          <li>Email: yourname@yourdomain.com</li>
+          <li>Instagram: @theepixera</li>
+          <li>Location: Available worldwide for virtual coaching</li>
+        </ul>
+      </div>
+
+      <div class="contact-card">
+        <h3>Send an inquiry</h3>
+        <form class="mini-form">
+          <input type="text" placeholder="Your name" />
+          <input type="email" placeholder="Your email" />
+          <input type="text" placeholder="Subject" />
+          <textarea placeholder="Tell me what you need support with"></textarea>
+          <button type="button" class="btn btn-primary">Send Inquiry</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-row">
+      <div>© The Epix Era. All rights reserved.</div>
+      <div>Transform. Travel. Thrive.</div>
+    </div>
+  </footer>
+</body>
+</html>
