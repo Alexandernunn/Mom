@@ -93,23 +93,7 @@ export default function Experiences() {
     <div className="min-h-screen bg-[#0E0E0E] pb-20 relative">
       <ExperiencesBackground />
 
-      {/* Hero — smaller version of home hero */}
-      <section className="relative h-[58vh] overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <iframe
-            src="https://p.superdesign.dev/draft/34f048ec-7743-4724-a5d3-dd44b6b01058"
-            className="absolute inset-0 w-full h-full border-0 pointer-events-none"
-            style={{ zIndex: 0 }}
-            allow="autoplay"
-            title="Experiences Hero Background"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0E0E0E]/60 via-transparent to-[#0E0E0E] z-10" />
-        </div>
-      </section>
-
       <div className="container mx-auto px-6 relative z-10 pt-20">
-
-        {/* Page heading */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -122,7 +106,6 @@ export default function Experiences() {
           </p>
         </motion.div>
 
-        {/* Coaching Offer Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-32">
           {coachingOffers.map((offer, i) => (
             <motion.article
@@ -166,7 +149,6 @@ export default function Experiences() {
           ))}
         </div>
 
-        {/* Subtle note */}
         <motion.p
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -176,7 +158,6 @@ export default function Experiences() {
           Not sure where to begin? Start with the Meet &amp; Greet and get personalized guidance on your best next step.
         </motion.p>
 
-        {/* Curated Experiences */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
