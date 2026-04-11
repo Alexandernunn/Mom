@@ -23,10 +23,16 @@ export default function Home() {
             title="Hero Background"
           />
           {/* Three-column video layout */}
-          <div className="absolute inset-0 z-[5] grid grid-cols-3 opacity-55">
-            <video src={sideVideo} autoPlay loop muted playsInline className="w-full h-full object-cover" />
-            <video src={heroVideo} autoPlay loop muted playsInline className="w-full h-full object-contain" />
-            <video src={sideVideo} autoPlay loop muted playsInline className="w-full h-full object-cover" />
+          <div className="absolute inset-0 z-[5] grid opacity-55" style={{ gridTemplateColumns: "1fr 1fr 1fr" }}>
+            <div className="overflow-hidden min-w-0">
+              <video src={sideVideo} autoPlay loop muted playsInline className="w-full h-full object-cover" />
+            </div>
+            <div className="overflow-hidden min-w-0">
+              <video src={heroVideo} autoPlay loop muted playsInline className="w-full h-full object-contain" />
+            </div>
+            <div className="overflow-hidden min-w-0">
+              <video src={sideVideo} autoPlay loop muted playsInline className="w-full h-full object-cover" />
+            </div>
           </div>
           <div className="absolute inset-0 bg-gradient-to-b from-[#0E0E0E]/60 via-transparent to-[#0E0E0E] z-10" />
         </div>
