@@ -137,72 +137,72 @@ export default function Experiences() {
 
       <div className="container mx-auto px-6 relative z-10 pt-20">
 
-        {/* Page heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="max-w-4xl mb-20"
-        >
-          <span className="block text-[#C9A24D] uppercase tracking-[0.3em] text-sm mb-4">Coaching Suite</span>
-          <h1 className="font-serif text-5xl md:text-7xl mb-6">Curated Experiences</h1>
-          <p className="text-xl text-[#F6F1EB]/60 font-light max-w-2xl">
-            Each call meets a different season of your journey. Start with clarity, go deeper with reinvention, or step into a freedom-based plan for life abroad.
-          </p>
-        </motion.div>
+        {/* Coaching Suite — hidden */}
+        <div className="hidden">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="max-w-4xl mb-20"
+          >
+            <span className="block text-[#C9A24D] uppercase tracking-[0.3em] text-sm mb-4">Coaching Suite</span>
+            <h1 className="font-serif text-5xl md:text-7xl mb-6">Curated Experiences</h1>
+            <p className="text-xl text-[#F6F1EB]/60 font-light max-w-2xl">
+              Each call meets a different season of your journey. Start with clarity, go deeper with reinvention, or step into a freedom-based plan for life abroad.
+            </p>
+          </motion.div>
 
-        {/* Coaching Offer Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-32">
-          {coachingOffers.map((offer, i) => (
-            <motion.article
-              key={offer.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.1, duration: 0.7 }}
-              viewport={{ once: true }}
-              className="border border-[#C9A24D]/20 bg-white/[0.025] p-8 flex flex-col"
-              data-testid={`card-offer-${offer.id}`}
-            >
-              <span className="text-[#C9A24D] uppercase tracking-[0.2em] text-xs mb-4 block">{offer.label}</span>
-              <div className="flex items-start justify-between gap-4 mb-4">
-                <h3 className="font-serif text-2xl md:text-3xl text-[#F6F1EB]">{offer.title}</h3>
-                <div className="text-right shrink-0">
-                  <span className="block text-[#C9A24D] font-medium text-lg">{offer.price}</span>
-                  <span className="block text-[#F6F1EB]/45 text-sm">{offer.duration}</span>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-32">
+            {coachingOffers.map((offer, i) => (
+              <motion.article
+                key={offer.id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.1, duration: 0.7 }}
+                viewport={{ once: true }}
+                className="border border-[#C9A24D]/20 bg-white/[0.025] p-8 flex flex-col"
+                data-testid={`card-offer-${offer.id}`}
+              >
+                <span className="text-[#C9A24D] uppercase tracking-[0.2em] text-xs mb-4 block">{offer.label}</span>
+                <div className="flex items-start justify-between gap-4 mb-4">
+                  <h3 className="font-serif text-2xl md:text-3xl text-[#F6F1EB]">{offer.title}</h3>
+                  <div className="text-right shrink-0">
+                    <span className="block text-[#C9A24D] font-medium text-lg">{offer.price}</span>
+                    <span className="block text-[#F6F1EB]/45 text-sm">{offer.duration}</span>
+                  </div>
                 </div>
-              </div>
-              <div className="w-12 h-px bg-[#C9A24D]/30 mb-4" />
-              <p className="text-[#F6F1EB]/60 font-light leading-relaxed mb-6 text-sm">{offer.description}</p>
-              <ul className="space-y-3 mb-8 flex-1">
-                {offer.bullets.map((b, j) => (
-                  <li key={j} className="flex items-start gap-3">
-                    <div className="w-4 h-4 rounded-full bg-[#C9A24D]/10 flex items-center justify-center shrink-0 mt-0.5">
-                      <Check className="w-2.5 h-2.5 text-[#C9A24D]" />
-                    </div>
-                    <span className="text-[#F6F1EB]/65 font-light text-sm leading-relaxed">{b}</span>
-                  </li>
-                ))}
-              </ul>
-              <ApplicationDialog
-                defaultInterest={offer.title}
-                trigger={
-                  <FancyButton variant="gold" data-testid={`button-book-${offer.id}`} className="w-full">
-                    Book {offer.title}
-                  </FancyButton>
-                }
-              />
-            </motion.article>
-          ))}
-        </div>
+                <div className="w-12 h-px bg-[#C9A24D]/30 mb-4" />
+                <p className="text-[#F6F1EB]/60 font-light leading-relaxed mb-6 text-sm">{offer.description}</p>
+                <ul className="space-y-3 mb-8 flex-1">
+                  {offer.bullets.map((b, j) => (
+                    <li key={j} className="flex items-start gap-3">
+                      <div className="w-4 h-4 rounded-full bg-[#C9A24D]/10 flex items-center justify-center shrink-0 mt-0.5">
+                        <Check className="w-2.5 h-2.5 text-[#C9A24D]" />
+                      </div>
+                      <span className="text-[#F6F1EB]/65 font-light text-sm leading-relaxed">{b}</span>
+                    </li>
+                  ))}
+                </ul>
+                <ApplicationDialog
+                  defaultInterest={offer.title}
+                  trigger={
+                    <FancyButton variant="gold" data-testid={`button-book-${offer.id}`} className="w-full">
+                      Book {offer.title}
+                    </FancyButton>
+                  }
+                />
+              </motion.article>
+            ))}
+          </div>
 
-        {/* Subtle note */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="text-[#F6F1EB]/40 text-sm mb-32 -mt-20 font-light"
-        >
-          Not sure where to begin? Start with the Meet &amp; Greet and get personalized guidance on your best next step.
-        </motion.p>
+          <motion.p
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            className="text-[#F6F1EB]/40 text-sm mb-32 -mt-20 font-light"
+          >
+            Not sure where to begin? Start with the Meet &amp; Greet and get personalized guidance on your best next step.
+          </motion.p>
+        </div>
 
         {/* ── Luxury Beach Experiences ── */}
         <motion.div
