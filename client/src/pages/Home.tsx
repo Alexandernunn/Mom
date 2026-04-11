@@ -214,10 +214,10 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
-              { quote: "I got more clarity in one session than I had in months. I left feeling lighter, stronger, and finally ready to move." },
-              { quote: "This wasn't surface-level coaching. It helped me see the version of myself I had been avoiding, and now I finally have direction." },
-              { quote: "The moving abroad session made the dream feel real. I left with clarity, confidence, and a plan I could actually start." }
-            ].map(({ quote }, i) => (
+              { name: "Sharese Chapman", quote: "I got more clarity in one session than I had in months. I left feeling lighter, stronger, and finally ready to move." },
+              { name: "Jessica Marshall", quote: "This wasn't surface-level coaching. It helped me see the version of myself I had been avoiding, and now I finally have direction." },
+              { name: "Amber Dixon", quote: "The moving abroad session made the dream feel real. I left with clarity, confidence, and a plan I could actually start." }
+            ].map(({ name, quote }, i) => (
               <motion.div
                 key={i}
                 initial={{ opacity: 0, y: 24 }}
@@ -227,7 +227,10 @@ export default function Home() {
                 className="border border-[#C9A24D]/15 bg-white/[0.025] p-8 flex flex-col justify-between"
               >
                 <p className="text-[#F6F1EB]/70 font-light leading-relaxed mb-6 italic">"{quote}"</p>
-                <span className="text-[#C9A24D] text-lg tracking-widest">★★★★★</span>
+                <div>
+                  <p className="text-[#F6F1EB] text-sm font-medium mb-1">{name}</p>
+                  <span className="text-[#C9A24D] text-lg tracking-widest">★★★★★</span>
+                </div>
               </motion.div>
             ))}
           </div>

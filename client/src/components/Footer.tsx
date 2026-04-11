@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SiInstagram, SiYoutube, SiTiktok } from "react-icons/si";
+import logoSrc from "@assets/88A518D3-7625-49B7-98A2-1C5F1B5906B1_1775914363475.png";
 
 const FORMSPREE = "https://formspree.io/f/xlgoqjaa";
 
@@ -65,6 +66,9 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col justify-between">
+          <div className="mb-8">
+            <img src={logoSrc} alt="Epix Era" className="h-16 w-auto" />
+          </div>
           <div className="grid grid-cols-2 gap-8">
             <div>
               <h4 className="font-serif text-[#C9A24D] mb-4">Explore</h4>

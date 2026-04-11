@@ -1,6 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
+import logoSrc from "@assets/88A518D3-7625-49B7-98A2-1C5F1B5906B1_1775914363475.png";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -17,9 +18,7 @@ export function Navigation() {
     <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0E0E0E]/80 backdrop-blur-md border-b border-white/5">
       <div className="max-w-7xl mx-auto px-2 sm:px-4 md:px-6 py-3 flex flex-row items-center justify-between">
         <Link href="/">
-          <span className="text-[11px] sm:text-base md:text-xl font-serif font-bold tracking-widest cursor-pointer text-[#F6F1EB] hover:text-[#C9A24D] transition-colors whitespace-nowrap">
-            EPIX ERA
-          </span>
+          <img src={logoSrc} alt="Epix Era" className="h-16 md:h-20 w-auto cursor-pointer" />
         </Link>
 
         <div className="flex items-center gap-x-2 sm:gap-x-4 md:gap-x-6">
