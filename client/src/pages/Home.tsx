@@ -27,7 +27,7 @@ export default function Home() {
             loop
             muted
             playsInline
-            className="absolute inset-0 w-full h-full object-cover z-[5] opacity-50"
+            className="absolute inset-0 w-full h-full object-contain z-[5] opacity-50"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0E0E0E]/60 via-transparent to-[#0E0E0E] z-10" />
         </div>
