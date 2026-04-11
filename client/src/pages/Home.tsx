@@ -13,7 +13,7 @@ export default function Home() {
       <AnimatedBackground />
 
       {/* Hero Section */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden">
+      <section className="relative min-h-screen h-[100dvh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <iframe
             src="https://p.superdesign.dev/draft/34f048ec-7743-4724-a5d3-dd44b6b01058"
@@ -23,11 +23,11 @@ export default function Home() {
             title="Hero Background"
           />
           {/* Three-column video layout */}
-          <div className="absolute inset-0 z-[5] grid opacity-55" style={{ gridTemplateColumns: "1fr 1.8fr 1fr" }}>
+          <div className="absolute inset-0 z-[5] grid opacity-55" style={{ gridTemplateColumns: "1fr 1.8fr 1fr", minWidth: 0 }}>
             <div className="min-w-0 overflow-hidden">
               <video src={sideVideo} autoPlay loop muted playsInline className="w-full h-full object-cover" />
             </div>
-            <div className="min-w-0 flex items-center justify-center">
+            <div className="min-w-0 flex items-center justify-center overflow-hidden">
               <video src={heroVideo} autoPlay loop muted playsInline className="w-full h-full object-contain" />
             </div>
             <div className="min-w-0 overflow-hidden">
