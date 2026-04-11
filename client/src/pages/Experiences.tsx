@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Check } from "lucide-react";
 import beachPicnic from "@assets/1_1775893708518.png";
 import familyPhoto from "@assets/IMG_8516_1775899143411.jpeg";
+import familyPicnic from "@assets/IMG_8516_1775899271284.jpeg";
 
 const coachingOffers = [
   {
@@ -91,14 +92,15 @@ const luxuryBeachExperiences = [
   },
   {
     id: 3,
-    emoji: "👨‍👩‍👧‍👦",
-    title: "Family Experience",
-    description: "A curated beach setup designed for the whole family — beautiful, relaxed, and full of moments worth keeping. Styled details that bring everyone together in one perfect frame.",
-    price: null,
-    priceNote: null,
-    extraPriceNote: null,
-    buttonText: "Book Family Experience",
-    image: familyPhoto
+    emoji: "🌿",
+    subtitle: "🌿 We Are One",
+    title: "We Are One Family Picnic Experience",
+    description: "A beautifully curated setup for meaningful family moments. Relax, connect, and create lasting memories in a fun yet elevated oceanfront experience.",
+    price: "$150",
+    priceNote: "2 guests",
+    extraPriceNote: "Each additional guests $30",
+    buttonText: "Book We Are One",
+    image: familyPicnic
   }
 ];
 
@@ -230,6 +232,9 @@ export default function Experiences() {
               <div className="p-6 flex flex-col flex-1">
                 <span className="text-2xl mb-3">{exp.emoji}</span>
                 <h3 className="font-serif text-xl text-[#F6F1EB] mb-3">{exp.title}</h3>
+                {'subtitle' in exp && exp.subtitle && (
+                  <p className="text-[#C9A24D]/70 text-xs tracking-wide mb-3 -mt-1">{exp.subtitle}</p>
+                )}
                 <div className="w-10 h-px bg-[#C9A24D]/30 mb-3" />
                 <p className="text-[#F6F1EB]/60 font-light text-sm leading-relaxed mb-5 flex-1">
                   {exp.description}
