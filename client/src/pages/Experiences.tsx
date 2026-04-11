@@ -4,6 +4,7 @@ import { ExperiencesBackground } from "@/components/ExperiencesBackground";
 import { FancyButton } from "@/components/FancyButton";
 import { Button } from "@/components/ui/button";
 import { Check } from "lucide-react";
+import beachPicnic from "@assets/1_1775893708518.png";
 
 const coachingOffers = [
   {
@@ -70,7 +71,7 @@ const experiences = [
     title: "Proposal & Romance",
     subtitle: "Orchestrated Intimacy",
     description: "For moments that define a lifetime. We handle the logistics; you simply show up and fall in love all over again.",
-    image: "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=2940&auto=format&fit=crop"
+    image: beachPicnic
   },
   {
     id: 2,
