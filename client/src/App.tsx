@@ -11,6 +11,7 @@ import { useEffect } from "react";
 // Pages
 import Home from "@/pages/Home";
 import About from "@/pages/About";
+import Coaching from "@/pages/Coaching";
 import Experiences from "@/pages/Experiences";
 import Shop from "@/pages/Shop";
 import NotFound from "@/pages/not-found";
@@ -38,6 +39,7 @@ function Router() {
         <Switch location={location}>
           <Route path="/" component={Home} />
           <Route path="/about" component={About} />
+          <Route path="/coaching" component={Coaching} />
           <Route path="/experiences" component={Experiences} />
           <Route path="/shop" component={Shop} />
           <Route component={NotFound} />

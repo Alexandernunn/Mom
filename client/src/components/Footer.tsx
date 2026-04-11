@@ -75,6 +75,11 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/coaching">
+                    <span className="hover:text-[#F6F1EB] cursor-pointer transition-colors" data-testid="footer-link-coaching">Coaching</span>
+                  </Link>
+                </li>
+                <li>
                   <Link href="/experiences">
                     <span className="hover:text-[#F6F1EB] cursor-pointer transition-colors" data-testid="footer-link-experiences">Experiences</span>
                   </Link>
