@@ -23,7 +23,7 @@ export default function Home() {
             title="Hero Background"
           />
           {/* Three-column video layout */}
-          <div className="absolute inset-0 z-[5] grid opacity-55" style={{ gridTemplateColumns: "1fr 1.2fr 1fr", minWidth: 0 }}>
+          <div className="absolute inset-0 z-[5] grid opacity-55" style={{ gridTemplateColumns: "1fr 1.8fr 1fr", minWidth: 0 }}>
             <div className="min-w-0 overflow-hidden">
               <video src={sideVideo} autoPlay loop muted playsInline className="w-full h-full object-cover" />
             </div>
