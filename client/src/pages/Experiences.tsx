@@ -4,6 +4,7 @@ import { ExperiencesBackground } from "@/components/ExperiencesBackground";
 import { FancyButton } from "@/components/FancyButton";
 import { Button } from "@/components/ui/button";
 import { Check } from "lucide-react";
+import heroVideo from "@assets/copy_9842C125-5E3F-49D7-98FA-5F4DE81C03D1_1775890812122.MOV";
 
 const coachingOffers = [
   {
@@ -90,9 +91,32 @@ const experiences = [
 
 export default function Experiences() {
   return (
-    <div className="min-h-screen bg-[#0E0E0E] pt-32 pb-20 relative">
+    <div className="min-h-screen bg-[#0E0E0E] pb-20 relative">
       <ExperiencesBackground />
-      <div className="container mx-auto px-6 relative z-10">
+
+      {/* Hero — smaller version of home hero */}
+      <section className="relative h-[58vh] overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <iframe
+            src="https://p.superdesign.dev/draft/34f048ec-7743-4724-a5d3-dd44b6b01058"
+            className="absolute inset-0 w-full h-full border-0 pointer-events-none"
+            style={{ zIndex: 0 }}
+            allow="autoplay"
+            title="Experiences Hero Background"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0E0E0E]/60 via-transparent to-[#0E0E0E] z-10" />
+          <video
+            src={heroVideo}
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="absolute inset-0 w-full h-full object-cover z-[5] opacity-40"
+          />
+        </div>
+      </section>
+
+      <div className="container mx-auto px-6 relative z-10 pt-20">
 
         {/* Page heading */}
         <motion.div
