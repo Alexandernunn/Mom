@@ -4,6 +4,7 @@ import { Check } from "lucide-react";
 import { ApplicationDialog } from "@/components/ApplicationDialog";
 import { AnimatedBackground } from "@/components/AnimatedBackground";
 import { FancyButton } from "@/components/FancyButton";
+import heroVideo from "@assets/copy_9842C125-5E3F-49D7-98FA-5F4DE81C03D1_1775890812122.MOV";
 
 export default function Home() {
   return (
@@ -20,8 +21,15 @@ export default function Home() {
             allow="autoplay"
             title="Hero Background"
           />
+          <video
+            src={heroVideo}
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="absolute inset-0 w-full h-full object-cover z-[5] opacity-50"
+          />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0E0E0E]/60 via-transparent to-[#0E0E0E] z-10" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-[#6B0F1A]/20 via-transparent to-transparent z-10" />
         </div>
       </section>
 

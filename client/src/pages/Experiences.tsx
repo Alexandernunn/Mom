@@ -4,7 +4,6 @@ import { ExperiencesBackground } from "@/components/ExperiencesBackground";
 import { FancyButton } from "@/components/FancyButton";
 import { Button } from "@/components/ui/button";
 import { Check } from "lucide-react";
-import heroVideo from "@assets/copy_9842C125-5E3F-49D7-98FA-5F4DE81C03D1_1775890812122.MOV";
 
 const coachingOffers = [
   {
@@ -105,14 +104,6 @@ export default function Experiences() {
             title="Experiences Hero Background"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0E0E0E]/60 via-transparent to-[#0E0E0E] z-10" />
-          <video
-            src={heroVideo}
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="absolute inset-0 w-full h-full object-cover z-[5] opacity-40"
-          />
         </div>
       </section>
 
