@@ -64,7 +64,7 @@ export default function About() {
               <img
                 src={portraitImg}
                 alt="Portrait"
-                className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000 opacity-80"
+                className="w-full h-full object-cover hover:grayscale transition-all duration-1000 opacity-80"
               />
             </div>
           </div>
