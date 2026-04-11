@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
+import { Link } from "wouter";
 import { ApplicationDialog } from "@/components/ApplicationDialog";
 import { FancyButton } from "@/components/FancyButton";
 import { ExperiencesBackground } from "@/components/ExperiencesBackground";
@@ -91,11 +92,19 @@ export default function Coaching() {
           className="max-w-4xl mb-20"
         >
           <span className="block text-[#C9A24D] uppercase tracking-[0.3em] text-sm mb-4">Coaching Suite</span>
-          <h1 className="font-serif text-5xl md:text-7xl mb-6">Curated Sessions</h1>
+            <h1 className="font-serif text-5xl md:text-7xl mb-6">Curated Experiences</h1>
           <p className="text-xl text-[#F6F1EB]/60 font-light max-w-2xl">
             Each call meets a different season of your journey. Start with clarity, go deeper with reinvention, or step into a freedom-based plan for life abroad.
           </p>
         </motion.div>
+
+          <div className="text-center mb-16">
+            <Link href="/">
+              <FancyButton variant="outline" data-testid="button-coaching-top">
+                Transform Replace Top
+              </FancyButton>
+            </Link>
+          </div>
 
         {/* Coaching Offer Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">

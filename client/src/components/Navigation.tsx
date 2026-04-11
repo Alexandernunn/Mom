@@ -22,7 +22,7 @@ export function Navigation() {
           </span>
         </Link>
 
-        <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-2 justify-items-center">
           {navLinks.map((link) => (
             <Link key={link.href} href={link.href}>
               <span className={cn(
