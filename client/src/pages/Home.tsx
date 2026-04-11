@@ -28,7 +28,7 @@ export default function Home() {
               <video src={sideVideo} autoPlay loop muted playsInline className="w-full h-full object-cover" />
             </div>
             <div className="overflow-hidden min-w-0">
-              <video src={heroVideo} autoPlay loop muted playsInline className="w-full h-full object-contain" />
+              <video src={heroVideo} autoPlay loop muted playsInline className="w-full h-full object-cover" />
             </div>
             <div className="overflow-hidden min-w-0">
               <video src={sideVideo} autoPlay loop muted playsInline className="w-full h-full object-cover" />
