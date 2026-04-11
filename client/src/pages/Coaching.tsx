@@ -23,7 +23,7 @@ const coachingOffers = [
     id: 2,
     label: "Mindset Reset",
     title: "Mindset Shift Call",
-    price: "$75",
+    price: "$125",
     duration: "30 minutes",
     description: "For the woman who wants more, but knows her mindset, fear, or overthinking is slowing her down.",
     bullets: [
@@ -37,7 +37,7 @@ const coachingOffers = [
     id: 3,
     label: "Signature Session",
     title: "Epix Era Deep Dive",
-    price: "$125",
+    price: "$197",
     duration: "60 minutes",
     description: "For the woman who is serious about transformation and ready for a deeper conversation around reinvention, direction, and her next-level life.",
     bullets: [
