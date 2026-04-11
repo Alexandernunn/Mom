@@ -1,23 +1,32 @@
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { insertSubscriberSchema, type InsertSubscriber } from "@shared/schema";
-import { useCreateSubscriber } from "@/hooks/use-subscribers";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SiInstagram, SiYoutube, SiTiktok } from "react-icons/si";
 
-export function Footer() {
-  const { mutate, isPending } = useCreateSubscriber();
-  
-  const form = useForm<InsertSubscriber>({
-    resolver: zodResolver(insertSubscriberSchema),
-    defaultValues: { email: "" }
-  });
+const FORMSPREE = "https://formspree.io/f/xlgoqjaa";
 
-  const onSubmit = (data: InsertSubscriber) => {
-    mutate(data, {
-      onSuccess: () => form.reset()
-    });
+export function Footer() {
+  const [email, setEmail] = useState("");
+  const [status, setStatus] = useState<"idle" | "pending" | "success" | "error">("idle");
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setStatus("pending");
+    try {
+      const res = await fetch(FORMSPREE, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ email, _subject: "New subscriber – Epix Era" }),
+      });
+      if (res.ok) {
+        setStatus("success");
+        setEmail("");
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
@@ -28,23 +37,29 @@ export function Footer() {
           <p className="text-[#F6F1EB]/60 mb-8 max-w-md font-light">
             Receive curated insights on designing your next chapter. No spam, only essence.
           </p>
-          
-          <form onSubmit={form.handleSubmit(onSubmit)} className="flex gap-4 max-w-md">
-            <Input 
-              {...form.register("email")}
-              placeholder="Your email address" 
+
+          <form onSubmit={handleSubmit} className="flex gap-4 max-w-md">
+            <Input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Your email address"
+              required
+              disabled={status === "pending" || status === "success"}
               className="bg-transparent border-white/10 focus:border-[#C9A24D] text-[#F6F1EB] rounded-none h-12"
+              data-testid="input-email"
             />
-            <Button 
-              type="submit" 
-              disabled={isPending}
+            <Button
+              type="submit"
+              disabled={status === "pending" || status === "success"}
               className="bg-[#C9A24D] text-[#0E0E0E] hover:bg-[#B08D3F] rounded-none h-12 px-8 font-medium"
+              data-testid="button-subscribe"
             >
-              {isPending ? "Joining..." : "Join"}
+              {status === "pending" ? "Joining..." : status === "success" ? "Joined!" : "Join"}
             </Button>
           </form>
-          {form.formState.errors.email && (
-            <p className="mt-2 text-red-400 text-sm">{form.formState.errors.email.message}</p>
+          {status === "error" && (
+            <p className="mt-2 text-red-400 text-sm">Something went wrong. Please try again.</p>
           )}
         </div>
 
@@ -100,7 +115,7 @@ export function Footer() {
               </ul>
             </div>
           </div>
-          
+
           <div className="mt-12 text-xs text-[#F6F1EB]/30 font-light">
             © {new Date().getFullYear()} The Epix Era™. All rights reserved.
           </div>

@@ -2,11 +2,9 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { insertApplicationSchema, type InsertApplication } from "@shared/schema";
-import { useCreateApplication } from "@/hooks/use-applications";
 import { useState } from "react";
+
+const FORMSPREE = "https://formspree.io/f/xlgoqjaa";
 
 interface ApplicationDialogProps {
   trigger?: React.ReactNode;
@@ -15,25 +13,40 @@ interface ApplicationDialogProps {
 
 export function ApplicationDialog({ trigger, defaultInterest = "General Inquiry" }: ApplicationDialogProps) {
   const [open, setOpen] = useState(false);
-  const { mutate, isPending } = useCreateApplication();
-
-  const form = useForm<InsertApplication>({
-    resolver: zodResolver(insertApplicationSchema),
-    defaultValues: {
-      name: "",
-      email: "",
-      interest: defaultInterest,
-      message: ""
-    }
+  const [status, setStatus] = useState<"idle" | "pending" | "success" | "error">("idle");
+  const [fields, setFields] = useState({
+    name: "",
+    email: "",
+    interest: defaultInterest,
+    message: "",
   });
 
-  const onSubmit = (data: InsertApplication) => {
-    mutate(data, {
-      onSuccess: () => {
-        setOpen(false);
-        form.reset();
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setFields((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setStatus("pending");
+    try {
+      const res = await fetch(FORMSPREE, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ ...fields, _subject: `Application – ${fields.interest} – Epix Era` }),
+      });
+      if (res.ok) {
+        setStatus("success");
+        setFields({ name: "", email: "", interest: defaultInterest, message: "" });
+        setTimeout(() => {
+          setOpen(false);
+          setStatus("idle");
+        }, 1800);
+      } else {
+        setStatus("error");
       }
-    });
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
@@ -45,54 +58,78 @@ export function ApplicationDialog({ trigger, defaultInterest = "General Inquiry"
         <DialogHeader>
           <DialogTitle className="font-serif text-2xl text-[#C9A24D]">Application Request</DialogTitle>
         </DialogHeader>
-        
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 mt-4">
-          <div className="space-y-2">
-            <label className="text-xs uppercase tracking-wider text-[#F6F1EB]/60">Full Name</label>
-            <Input 
-              {...form.register("name")}
-              className="bg-white/5 border-white/10 focus:border-[#C9A24D]"
-            />
-            {form.formState.errors.name && (
-              <p className="text-red-400 text-xs">{form.formState.errors.name.message}</p>
+
+        {status === "success" ? (
+          <p className="text-center text-[#C9A24D] font-serif text-lg py-8">
+            Thank you — we'll be in touch soon.
+          </p>
+        ) : (
+          <form onSubmit={handleSubmit} className="space-y-4 mt-4">
+            <div className="space-y-2">
+              <label className="text-xs uppercase tracking-wider text-[#F6F1EB]/60">Full Name</label>
+              <Input
+                name="name"
+                value={fields.name}
+                onChange={handleChange}
+                required
+                disabled={status === "pending"}
+                className="bg-white/5 border-white/10 focus:border-[#C9A24D]"
+                data-testid="input-name"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-xs uppercase tracking-wider text-[#F6F1EB]/60">Email Address</label>
+              <Input
+                name="email"
+                type="email"
+                value={fields.email}
+                onChange={handleChange}
+                required
+                disabled={status === "pending"}
+                className="bg-white/5 border-white/10 focus:border-[#C9A24D]"
+                data-testid="input-email"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-xs uppercase tracking-wider text-[#F6F1EB]/60">Interest</label>
+              <Input
+                name="interest"
+                value={fields.interest}
+                onChange={handleChange}
+                disabled={status === "pending"}
+                className="bg-white/5 border-white/10 focus:border-[#C9A24D]"
+                data-testid="input-interest"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-xs uppercase tracking-wider text-[#F6F1EB]/60">Your Story (Brief)</label>
+              <Textarea
+                name="message"
+                value={fields.message}
+                onChange={handleChange}
+                disabled={status === "pending"}
+                className="bg-white/5 border-white/10 focus:border-[#C9A24D] min-h-[100px]"
+                data-testid="input-message"
+              />
+            </div>
+
+            {status === "error" && (
+              <p className="text-red-400 text-xs">Something went wrong. Please try again.</p>
             )}
-          </div>
 
-          <div className="space-y-2">
-            <label className="text-xs uppercase tracking-wider text-[#F6F1EB]/60">Email Address</label>
-            <Input 
-              {...form.register("email")}
-              className="bg-white/5 border-white/10 focus:border-[#C9A24D]"
-            />
-            {form.formState.errors.email && (
-              <p className="text-red-400 text-xs">{form.formState.errors.email.message}</p>
-            )}
-          </div>
-
-          <div className="space-y-2">
-            <label className="text-xs uppercase tracking-wider text-[#F6F1EB]/60">Interest</label>
-            <Input 
-              {...form.register("interest")}
-              className="bg-white/5 border-white/10 focus:border-[#C9A24D]"
-            />
-          </div>
-
-          <div className="space-y-2">
-            <label className="text-xs uppercase tracking-wider text-[#F6F1EB]/60">Your Story (Brief)</label>
-            <Textarea 
-              {...form.register("message")}
-              className="bg-white/5 border-white/10 focus:border-[#C9A24D] min-h-[100px]"
-            />
-          </div>
-
-          <Button 
-            type="submit" 
-            disabled={isPending}
-            className="w-full bg-[#6B0F1A] hover:bg-[#8B1523] text-white rounded-none h-12 mt-4"
-          >
-            {isPending ? "Submitting..." : "Submit Application"}
-          </Button>
-        </form>
+            <Button
+              type="submit"
+              disabled={status === "pending"}
+              className="w-full bg-[#6B0F1A] hover:bg-[#8B1523] text-white rounded-none h-12 mt-4"
+              data-testid="button-submit"
+            >
+              {status === "pending" ? "Submitting..." : "Submit Application"}
+            </Button>
+          </form>
+        )}
       </DialogContent>
     </Dialog>
   );
