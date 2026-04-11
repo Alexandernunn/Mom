@@ -4,7 +4,6 @@ import { Check } from "lucide-react";
 import { ApplicationDialog } from "@/components/ApplicationDialog";
 import { AnimatedBackground } from "@/components/AnimatedBackground";
 import { FancyButton } from "@/components/FancyButton";
-import centerFrame from "@assets/image_1775894225134.png";
 import heroVideo from "@assets/copy_9842C125-5E3F-49D7-98FA-5F4DE81C03D1_1775890812122.MOV";
 import sideVideo from "@assets/FullSizeRender_1775891196534.MOV";
 
@@ -31,7 +30,7 @@ export default function Home() {
               <video src={sideVideo} autoPlay loop muted playsInline className="w-full h-full object-cover" />
             </div>
             <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 overflow-hidden" style={{ width: "68%", zIndex: 2 }}>
-              <img src={centerFrame} alt="Hero center frame" className="w-full h-full object-cover" />
+              <video src={heroVideo} autoPlay loop muted playsInline className="w-full h-full object-cover" style={{ objectPosition: "top" }} />
             </div>
             <div className="absolute inset-y-0 right-0 overflow-hidden" style={{ width: "14%" }}>
               <video src={sideVideo} autoPlay loop muted playsInline className="w-full h-full object-cover" />
@@ -44,7 +43,7 @@ export default function Home() {
               <video src={sideVideo} autoPlay loop muted playsInline className="w-full h-full object-cover" />
             </div>
             <div className="min-w-0 overflow-hidden">
-              <img src={centerFrame} alt="Hero center frame" className="w-full h-full object-cover" />
+              <video src={heroVideo} autoPlay loop muted playsInline className="w-full h-full object-cover" style={{ objectPosition: "top" }} />
             </div>
             <div className="min-w-0 overflow-hidden">
               <video src={sideVideo} autoPlay loop muted playsInline className="w-full h-full object-cover" />
