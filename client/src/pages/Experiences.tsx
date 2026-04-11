@@ -5,6 +5,7 @@ import { FancyButton } from "@/components/FancyButton";
 import { Button } from "@/components/ui/button";
 import { Check } from "lucide-react";
 import beachPicnic from "@assets/1_1775893708518.png";
+import familyPhoto from "@assets/IMG_8516_1775899143411.jpeg";
 
 const coachingOffers = [
   {
@@ -65,36 +66,39 @@ const coachingOffers = [
   }
 ];
 
-const experiences = [
+const luxuryBeachExperiences = [
   {
     id: 1,
+    emoji: "💖",
     title: "Girlz Just Wanna Have Fun",
-    subtitle: "✨ Choose Your Experience",
     description: "A vibrant, fully styled beach picnic designed for connection, laughter, and unforgettable memories. Featuring luxe tablescapes, layered textures, florals, and curated details tailored to your color vibe.",
     price: "$220",
     priceNote: "up to 6 guests",
+    extraPriceNote: null,
     buttonText: "Let's Have Fun",
     image: beachPicnic
   },
   {
     id: 2,
-    title: "Solo Travel",
-    subtitle: "Radical Autonomy",
-    description: "A journey back to yourself. Curated itineraries for the woman traveling alone, but never lonely. Safety, luxury, and serendipity combined.",
-    price: null,
-    priceNote: null,
-    buttonText: "Inquire Now",
-    image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=2921&auto=format&fit=crop"
+    emoji: "🌹",
+    title: "Lover's Lane",
+    description: "An intimate, romantic setup designed for connection and ambiance. Soft candlelight, sunset views, and intentional styling create the perfect setting for date nights, anniversaries, or proposals.",
+    price: "$150",
+    priceNote: "2 guests",
+    extraPriceNote: "$30 each additional guest",
+    buttonText: "Book Lover's Lane",
+    image: "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=2940&auto=format&fit=crop"
   },
   {
     id: 3,
-    title: "Lifestyle Reset",
-    subtitle: "The Total Overhaul",
-    description: "A 3-month immersion to redesign your environment, your habits, and your mindset. The ultimate investment in your future self.",
+    emoji: "👨‍👩‍👧‍👦",
+    title: "Family Experience",
+    description: "A curated beach setup designed for the whole family — beautiful, relaxed, and full of moments worth keeping. Styled details that bring everyone together in one perfect frame.",
     price: null,
     priceNote: null,
-    buttonText: "Inquire Now",
-    image: "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?q=80&w=2940&auto=format&fit=crop"
+    extraPriceNote: null,
+    buttonText: "Book Family Experience",
+    image: familyPhoto
   }
 ];
 
@@ -186,12 +190,12 @@ export default function Experiences() {
           Not sure where to begin? Start with the Meet &amp; Greet and get personalized guidance on your best next step.
         </motion.p>
 
-        {/* Curated Experiences */}
+        {/* ── Luxury Beach Experiences ── */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="max-w-4xl mb-20"
+          className="max-w-4xl mb-16"
         >
           <span className="block text-[#C9A24D] uppercase tracking-[0.3em] text-sm mb-4">Lifestyle Experiences</span>
           <h2 className="font-serif text-4xl md:text-6xl mb-6">Luxury Beach Experiences</h2>
@@ -200,46 +204,55 @@ export default function Experiences() {
           </p>
         </motion.div>
 
-        <div className="space-y-32">
-          {experiences.map((exp, index) => (
+        {/* Three Beach Experience Choice Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-32">
+          {luxuryBeachExperiences.map((exp, i) => (
             <motion.div
               key={exp.id}
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true, margin: "-100px" }}
-              className={`grid grid-cols-1 lg:grid-cols-2 gap-16 items-center ${index % 2 === 1 ? 'lg:grid-flow-dense' : ''}`}
+              transition={{ delay: i * 0.12, duration: 0.7 }}
+              viewport={{ once: true }}
+              className="border border-[#C9A24D]/20 bg-white/[0.025] flex flex-col overflow-hidden"
+              data-testid={`card-beach-${exp.id}`}
             >
-              <div className={`${index % 2 === 1 ? 'lg:col-start-2' : ''}`}>
-                <div className="relative aspect-[4/3] overflow-hidden group">
-                  <div className="absolute inset-0 bg-[#6B0F1A]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10" />
-                  <img
-                    src={exp.image}
-                    alt={exp.title}
-                    className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
-                  />
-                </div>
+              {/* Image */}
+              <div className="relative aspect-[4/3] overflow-hidden">
+                <img
+                  src={exp.image}
+                  alt={exp.title}
+                  className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0E0E0E]/60 via-transparent to-transparent" />
               </div>
 
-              <div className={`${index % 2 === 1 ? 'lg:col-start-1' : ''}`}>
-                <span className="text-[#C9A24D] uppercase tracking-widest text-sm mb-4 block">{exp.subtitle}</span>
-                <h2 className="font-serif text-4xl mb-6">{exp.title}</h2>
-                <div className="w-16 h-px bg-white/20 mb-8" />
-                <p className="text-[#F6F1EB]/70 text-lg leading-relaxed mb-6 font-light">
+              {/* Content */}
+              <div className="p-6 flex flex-col flex-1">
+                <span className="text-2xl mb-3">{exp.emoji}</span>
+                <h3 className="font-serif text-xl text-[#F6F1EB] mb-3">{exp.title}</h3>
+                <div className="w-10 h-px bg-[#C9A24D]/30 mb-3" />
+                <p className="text-[#F6F1EB]/60 font-light text-sm leading-relaxed mb-5 flex-1">
                   {exp.description}
                 </p>
                 {exp.price && (
-                  <div className="mb-8">
-                    <span className="text-[#C9A24D] font-serif text-2xl font-medium">{exp.price}</span>
+                  <div className="mb-5">
+                    <span className="text-[#C9A24D] font-serif text-xl font-medium">{exp.price}</span>
                     {exp.priceNote && (
-                      <span className="text-[#F6F1EB]/50 text-sm ml-2">({exp.priceNote})</span>
+                      <span className="text-[#F6F1EB]/50 text-xs ml-2">({exp.priceNote})</span>
+                    )}
+                    {exp.extraPriceNote && (
+                      <p className="text-[#F6F1EB]/40 text-xs mt-1">{exp.extraPriceNote}</p>
                     )}
                   </div>
                 )}
                 <ApplicationDialog
                   defaultInterest={exp.title}
                   trigger={
-                    <Button variant="outline" className="border-[#F6F1EB]/20 text-[#F6F1EB] hover:bg-[#F6F1EB] hover:text-[#0E0E0E] px-8 py-6 rounded-none min-w-[180px]">
+                    <Button
+                      variant="outline"
+                      className="border-[#C9A24D]/40 text-[#C9A24D] hover:bg-[#C9A24D] hover:text-[#0E0E0E] rounded-none w-full py-5"
+                      data-testid={`button-beach-${exp.id}`}
+                    >
                       {exp.buttonText}
                     </Button>
                   }
@@ -248,6 +261,66 @@ export default function Experiences() {
             </motion.div>
           ))}
         </div>
+
+        {/* ── Solo Travel — separate section ── */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="max-w-4xl mb-20"
+        >
+          <span className="block text-[#C9A24D] uppercase tracking-[0.3em] text-sm mb-4">Travel Planning</span>
+          <h2 className="font-serif text-4xl md:text-6xl mb-6">Solo Travel</h2>
+          <p className="text-xl text-[#F6F1EB]/60 font-light max-w-2xl">
+            A journey back to yourself. Curated itineraries for the woman traveling alone, but never lonely.
+          </p>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true, margin: "-100px" }}
+          className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-32"
+        >
+          <div>
+            <div className="relative aspect-[4/3] overflow-hidden group">
+              <div className="absolute inset-0 bg-[#6B0F1A]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10" />
+              <img
+                src={familyPhoto}
+                alt="Solo Travel"
+                className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+              />
+            </div>
+          </div>
+          <div>
+            <span className="text-[#C9A24D] uppercase tracking-widest text-sm mb-4 block">Radical Autonomy</span>
+            <h2 className="font-serif text-4xl mb-6">Solo Travel</h2>
+            <div className="w-16 h-px bg-white/20 mb-8" />
+            <p className="text-[#F6F1EB]/70 text-lg leading-relaxed mb-8 font-light">
+              Safety, luxury, and serendipity combined. Whether you're planning your first solo trip or your next, we'll help you design an itinerary that feels aligned, intentional, and completely yours.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <ApplicationDialog
+                defaultInterest="Solo Travel — Itinerary"
+                trigger={
+                  <Button variant="outline" className="border-[#F6F1EB]/20 text-[#F6F1EB] hover:bg-[#F6F1EB] hover:text-[#0E0E0E] px-8 py-6 rounded-none min-w-[180px]" data-testid="button-solo-itinerary">
+                    Book My Itinerary
+                  </Button>
+                }
+              />
+              <ApplicationDialog
+                defaultInterest="Solo Travel — General Inquiry"
+                trigger={
+                  <Button variant="outline" className="border-[#C9A24D]/40 text-[#C9A24D] hover:bg-[#C9A24D] hover:text-[#0E0E0E] px-8 py-6 rounded-none min-w-[180px]" data-testid="button-solo-inquire">
+                    Inquire Now
+                  </Button>
+                }
+              />
+            </div>
+          </div>
+        </motion.div>
+
       </div>
     </div>
   );
