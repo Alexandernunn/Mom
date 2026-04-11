@@ -100,7 +100,19 @@ const luxuryBeachExperiences = [
     priceNote: "2 guests",
     extraPriceNote: "Each additional guests $30",
     buttonText: "Book We Are One",
-    image: familyPicnic
+    image: familyPicnic,
+    enhancements: [
+      { label: "Charcuterie Board", price: "$35–$75" },
+      { label: "Champagne Setup", price: "$25–$60" },
+      { label: "Photography Session", price: "$75–$150" },
+      { label: "Custom Theme Styling", price: "$50+" }
+    ],
+    inclusions: [
+      { heading: "Prime Beach Location", detail: "A carefully selected oceanfront setting with stunning views and golden-hour glow" },
+      { heading: "Curated Table Styling", detail: "Elegant place settings, glassware, linens, and design details inspired by luxury editorials" },
+      { heading: "Stress-Free Experience", detail: "Full setup and breakdown handled for you — so you can stay present and enjoy" }
+    ],
+    tagline: "This isn't just a picnic… it's an experience."
   }
 ];
 
@@ -236,9 +248,10 @@ export default function Experiences() {
                   <p className="text-[#C9A24D]/70 text-xs tracking-wide mb-3 -mt-1">{exp.subtitle}</p>
                 )}
                 <div className="w-10 h-px bg-[#C9A24D]/30 mb-3" />
-                <p className="text-[#F6F1EB]/60 font-light text-sm leading-relaxed mb-5 flex-1">
+                <p className="text-[#F6F1EB]/60 font-light text-sm leading-relaxed mb-5">
                   {exp.description}
                 </p>
+
                 {exp.price && (
                   <div className="mb-5">
                     <span className="text-[#C9A24D] font-serif text-xl font-medium">{exp.price}</span>
@@ -250,18 +263,54 @@ export default function Experiences() {
                     )}
                   </div>
                 )}
-                <ApplicationDialog
-                  defaultInterest={exp.title}
-                  trigger={
-                    <Button
-                      variant="outline"
-                      className="border-[#C9A24D]/40 text-[#C9A24D] hover:bg-[#C9A24D] hover:text-[#0E0E0E] rounded-none w-full py-5"
-                      data-testid={`button-beach-${exp.id}`}
-                    >
-                      {exp.buttonText}
-                    </Button>
-                  }
-                />
+
+                {'enhancements' in exp && exp.enhancements && (
+                  <div className="mb-5">
+                    <p className="text-[#F6F1EB]/80 text-xs uppercase tracking-widest mb-3">🥂 Enhance Your Experience</p>
+                    <p className="text-[#F6F1EB]/45 text-xs mb-2 font-light">Customize your moment with premium add-ons:</p>
+                    <ul className="space-y-1.5">
+                      {exp.enhancements.map((item, k) => (
+                        <li key={k} className="flex items-center justify-between text-xs">
+                          <span className="text-[#F6F1EB]/65">• {item.label}</span>
+                          <span className="text-[#C9A24D]/80">{item.price}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {'inclusions' in exp && exp.inclusions && (
+                  <div className="mb-5">
+                    <p className="text-[#F6F1EB]/80 text-xs uppercase tracking-widest mb-3">🌊 What's Included</p>
+                    <ul className="space-y-3">
+                      {exp.inclusions.map((item, k) => (
+                        <li key={k}>
+                          <p className="text-[#F6F1EB]/80 text-xs font-medium mb-0.5">• {item.heading}</p>
+                          <p className="text-[#F6F1EB]/45 text-xs font-light leading-relaxed pl-3">{item.detail}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {'tagline' in exp && exp.tagline && (
+                  <p className="text-[#C9A24D]/70 text-xs italic mb-5">✨ {exp.tagline}</p>
+                )}
+
+                <div className="mt-auto">
+                  <ApplicationDialog
+                    defaultInterest={exp.title}
+                    trigger={
+                      <Button
+                        variant="outline"
+                        className="border-[#C9A24D]/40 text-[#C9A24D] hover:bg-[#C9A24D] hover:text-[#0E0E0E] rounded-none w-full py-5"
+                        data-testid={`button-beach-${exp.id}`}
+                      >
+                        {exp.buttonText}
+                      </Button>
+                    }
+                  />
+                </div>
               </div>
             </motion.div>
           ))}
