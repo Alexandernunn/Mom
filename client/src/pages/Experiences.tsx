@@ -68,9 +68,12 @@ const coachingOffers = [
 const experiences = [
   {
     id: 1,
-    title: "Proposal & Romance",
-    subtitle: "Orchestrated Intimacy",
-    description: "For moments that define a lifetime. We handle the logistics; you simply show up and fall in love all over again.",
+    title: "Girlz Just Wanna Have Fun",
+    subtitle: "✨ Choose Your Experience",
+    description: "A vibrant, fully styled beach picnic designed for connection, laughter, and unforgettable memories. Featuring luxe tablescapes, layered textures, florals, and curated details tailored to your color vibe.",
+    price: "$220",
+    priceNote: "up to 6 guests",
+    buttonText: "Let's Have Fun",
     image: beachPicnic
   },
   {
@@ -78,6 +81,9 @@ const experiences = [
     title: "Solo Travel",
     subtitle: "Radical Autonomy",
     description: "A journey back to yourself. Curated itineraries for the woman traveling alone, but never lonely. Safety, luxury, and serendipity combined.",
+    price: null,
+    priceNote: null,
+    buttonText: "Inquire Now",
     image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=2921&auto=format&fit=crop"
   },
   {
@@ -85,6 +91,9 @@ const experiences = [
     title: "Lifestyle Reset",
     subtitle: "The Total Overhaul",
     description: "A 3-month immersion to redesign your environment, your habits, and your mindset. The ultimate investment in your future self.",
+    price: null,
+    priceNote: null,
+    buttonText: "Inquire Now",
     image: "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?q=80&w=2940&auto=format&fit=crop"
   }
 ];
@@ -185,9 +194,9 @@ export default function Experiences() {
           className="max-w-4xl mb-20"
         >
           <span className="block text-[#C9A24D] uppercase tracking-[0.3em] text-sm mb-4">Lifestyle Experiences</span>
-          <h2 className="font-serif text-4xl md:text-6xl mb-6">We don't sell packages.</h2>
+          <h2 className="font-serif text-4xl md:text-6xl mb-6">Luxury Beach Experiences</h2>
           <p className="text-xl text-[#F6F1EB]/60 font-light max-w-2xl">
-            We create memories that become part of your legacy. Select an experience to begin the conversation.
+            We handle every detail so you can simply arrive, relax, and step into your moment.
           </p>
         </motion.div>
 
@@ -216,14 +225,22 @@ export default function Experiences() {
                 <span className="text-[#C9A24D] uppercase tracking-widest text-sm mb-4 block">{exp.subtitle}</span>
                 <h2 className="font-serif text-4xl mb-6">{exp.title}</h2>
                 <div className="w-16 h-px bg-white/20 mb-8" />
-                <p className="text-[#F6F1EB]/70 text-lg leading-relaxed mb-8 font-light">
+                <p className="text-[#F6F1EB]/70 text-lg leading-relaxed mb-6 font-light">
                   {exp.description}
                 </p>
+                {exp.price && (
+                  <div className="mb-8">
+                    <span className="text-[#C9A24D] font-serif text-2xl font-medium">{exp.price}</span>
+                    {exp.priceNote && (
+                      <span className="text-[#F6F1EB]/50 text-sm ml-2">({exp.priceNote})</span>
+                    )}
+                  </div>
+                )}
                 <ApplicationDialog
                   defaultInterest={exp.title}
                   trigger={
                     <Button variant="outline" className="border-[#F6F1EB]/20 text-[#F6F1EB] hover:bg-[#F6F1EB] hover:text-[#0E0E0E] px-8 py-6 rounded-none min-w-[180px]">
-                      Inquire Now
+                      {exp.buttonText}
                     </Button>
                   }
                 />
