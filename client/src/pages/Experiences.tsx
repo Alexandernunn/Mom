@@ -121,7 +121,6 @@ export default function Experiences() {
     <div className="min-h-screen bg-[#0E0E0E] pb-20 relative">
       <ExperiencesBackground />
 
-      {/* Hero — smaller version of home hero */}
       <section className="relative h-[58vh] overflow-hidden">
         <div className="absolute inset-0 z-0">
           <iframe
@@ -136,81 +135,8 @@ export default function Experiences() {
       </section>
 
       <div className="container mx-auto px-6 relative z-10 pt-20">
-
-        {/* Coaching Suite — hidden */}
-        <div className="hidden">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="max-w-4xl mb-20"
-          >
-            <span className="block text-[#C9A24D] uppercase tracking-[0.3em] text-sm mb-4">Coaching Suite</span>
-            <h1 className="font-serif text-5xl md:text-7xl mb-6">Curated Experiences</h1>
-            <p className="text-xl text-[#F6F1EB]/60 font-light max-w-2xl">
-              Each call meets a different season of your journey. Start with clarity, go deeper with reinvention, or step into a freedom-based plan for life abroad.
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-32">
-            {coachingOffers.map((offer, i) => (
-              <motion.article
-                key={offer.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.1, duration: 0.7 }}
-                viewport={{ once: true }}
-                className="border border-[#C9A24D]/20 bg-white/[0.025] p-8 flex flex-col"
-                data-testid={`card-offer-${offer.id}`}
-              >
-                <span className="text-[#C9A24D] uppercase tracking-[0.2em] text-xs mb-4 block">{offer.label}</span>
-                <div className="flex items-start justify-between gap-4 mb-4">
-                  <h3 className="font-serif text-2xl md:text-3xl text-[#F6F1EB]">{offer.title}</h3>
-                  <div className="text-right shrink-0">
-                    <span className="block text-[#C9A24D] font-medium text-lg">{offer.price}</span>
-                    <span className="block text-[#F6F1EB]/45 text-sm">{offer.duration}</span>
-                  </div>
-                </div>
-                <div className="w-12 h-px bg-[#C9A24D]/30 mb-4" />
-                <p className="text-[#F6F1EB]/60 font-light leading-relaxed mb-6 text-sm">{offer.description}</p>
-                <ul className="space-y-3 mb-8 flex-1">
-                  {offer.bullets.map((b, j) => (
-                    <li key={j} className="flex items-start gap-3">
-                      <div className="w-4 h-4 rounded-full bg-[#C9A24D]/10 flex items-center justify-center shrink-0 mt-0.5">
-                        <Check className="w-2.5 h-2.5 text-[#C9A24D]" />
-                      </div>
-                      <span className="text-[#F6F1EB]/65 font-light text-sm leading-relaxed">{b}</span>
-                    </li>
-                  ))}
-                </ul>
-                <ApplicationDialog
-                  defaultInterest={offer.title}
-                  trigger={
-                    <FancyButton variant="gold" data-testid={`button-book-${offer.id}`} className="w-full">
-                      Book {offer.title}
-                    </FancyButton>
-                  }
-                />
-              </motion.article>
-            ))}
-          </div>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-[#F6F1EB]/40 text-sm mb-32 -mt-20 font-light"
-          >
-            Not sure where to begin? Start with the Meet &amp; Greet and get personalized guidance on your best next step.
-          </motion.p>
-        </div>
-
-        {/* ── Luxury Beach Experiences ── */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="max-w-4xl mb-16"
-        >
+        {/* Luxury Beach Experiences */}
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="max-w-4xl mb-16">
           <span className="block text-[#C9A24D] uppercase tracking-[0.3em] text-sm mb-4">Lifestyle Experiences</span>
           <h2 className="font-serif text-4xl md:text-6xl mb-6">Luxury Beach Experiences</h2>
           <p className="text-xl text-[#F6F1EB]/60 font-light max-w-2xl">
@@ -218,7 +144,6 @@ export default function Experiences() {
           </p>
         </motion.div>
 
-        {/* Three Beach Experience Choice Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-32">
           {luxuryBeachExperiences.map((exp, i) => (
             <motion.div
@@ -230,37 +155,23 @@ export default function Experiences() {
               className="border border-[#C9A24D]/20 bg-white/[0.025] flex flex-col overflow-hidden"
               data-testid={`card-beach-${exp.id}`}
             >
-              {/* Image */}
               <div className="relative aspect-[4/3] overflow-hidden">
-                <img
-                  src={exp.image}
-                  alt={exp.title}
-                  className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-                />
+                <img src={exp.image} alt={exp.title} className="w-full h-full object-cover transition-transform duration-700 hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0E0E0E]/60 via-transparent to-transparent" />
               </div>
 
-              {/* Content */}
               <div className="p-6 flex flex-col flex-1">
                 <span className="text-2xl mb-3">{exp.emoji}</span>
                 <h3 className="font-serif text-xl text-[#F6F1EB] mb-3">{exp.title}</h3>
-                {'subtitle' in exp && exp.subtitle && (
-                  <p className="text-[#C9A24D]/70 text-xs tracking-wide mb-3 -mt-1">{exp.subtitle}</p>
-                )}
+                {'subtitle' in exp && exp.subtitle && <p className="text-[#C9A24D]/70 text-xs tracking-wide mb-3 -mt-1">{exp.subtitle}</p>}
                 <div className="w-10 h-px bg-[#C9A24D]/30 mb-3" />
-                <p className="text-[#F6F1EB]/60 font-light text-sm leading-relaxed mb-5">
-                  {exp.description}
-                </p>
+                <p className="text-[#F6F1EB]/60 font-light text-sm leading-relaxed mb-5">{exp.description}</p>
 
                 {exp.price && (
                   <div className="mb-5">
                     <span className="text-[#C9A24D] font-serif text-xl font-medium">{exp.price}</span>
-                    {exp.priceNote && (
-                      <span className="text-[#F6F1EB]/50 text-xs ml-2">({exp.priceNote})</span>
-                    )}
-                    {exp.extraPriceNote && (
-                      <p className="text-[#F6F1EB]/40 text-xs mt-1">{exp.extraPriceNote}</p>
-                    )}
+                    {exp.priceNote && <span className="text-[#F6F1EB]/50 text-xs ml-2">({exp.priceNote})</span>}
+                    {exp.extraPriceNote && <p className="text-[#F6F1EB]/40 text-xs mt-1">{exp.extraPriceNote}</p>}
                   </div>
                 )}
 
@@ -293,9 +204,7 @@ export default function Experiences() {
                   </div>
                 )}
 
-                {'tagline' in exp && exp.tagline && (
-                  <p className="text-[#C9A24D]/70 text-xs italic mb-5">✨ {exp.tagline}</p>
-                )}
+                {'tagline' in exp && exp.tagline && <p className="text-[#C9A24D]/70 text-xs italic mb-5">✨ {exp.tagline}</p>}
 
                 <div className="mt-auto">
                   <ApplicationDialog
@@ -316,65 +225,50 @@ export default function Experiences() {
           ))}
         </div>
 
-        {/* ── Solo Travel — separate section ── */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="max-w-4xl mb-20"
-        >
-          <span className="block text-[#C9A24D] uppercase tracking-[0.3em] text-sm mb-4">Travel Planning</span>
-          <h2 className="font-serif text-4xl md:text-6xl mb-6">Solo Travel</h2>
-          <p className="text-xl text-[#F6F1EB]/60 font-light max-w-2xl">
-            A journey back to yourself. Curated itineraries for the woman traveling alone, but never lonely.
-          </p>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-32"
-        >
-          <div>
-            <div className="relative aspect-[4/3] overflow-hidden group">
-              <div className="absolute inset-0 bg-[#6B0F1A]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10" />
-              <img
-                src={familyPhoto}
-                alt="Solo Travel"
-                className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
-              />
-            </div>
-          </div>
-          <div>
-            <span className="text-[#C9A24D] uppercase tracking-widest text-sm mb-4 block">Radical Autonomy</span>
-            <h2 className="font-serif text-4xl mb-6">Solo Travel</h2>
-            <div className="w-16 h-px bg-white/20 mb-8" />
-            <p className="text-[#F6F1EB]/70 text-lg leading-relaxed mb-8 font-light">
-              Safety, luxury, and serendipity combined. Whether you're planning your first solo trip or your next, we'll help you design an itinerary that feels aligned, intentional, and completely yours.
+        <div className="hidden">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-4xl mb-20">
+            <span className="block text-[#C9A24D] uppercase tracking-[0.3em] text-sm mb-4">Travel Planning</span>
+            <h2 className="font-serif text-4xl md:text-6xl mb-6">Solo Travel</h2>
+            <p className="text-xl text-[#F6F1EB]/60 font-light max-w-2xl">
+              A journey back to yourself. Curated itineraries for the woman traveling alone, but never lonely.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <ApplicationDialog
-                defaultInterest="Solo Travel — Itinerary"
-                trigger={
-                  <Button variant="outline" className="border-[#F6F1EB]/20 text-[#F6F1EB] hover:bg-[#F6F1EB] hover:text-[#0E0E0E] px-8 py-6 rounded-none min-w-[180px]" data-testid="button-solo-itinerary">
-                    Book My Itinerary
-                  </Button>
-                }
-              />
-              <ApplicationDialog
-                defaultInterest="Solo Travel — General Inquiry"
-                trigger={
-                  <Button variant="outline" className="border-[#C9A24D]/40 text-[#C9A24D] hover:bg-[#C9A24D] hover:text-[#0E0E0E] px-8 py-6 rounded-none min-w-[180px]" data-testid="button-solo-inquire">
-                    Inquire Now
-                  </Button>
-                }
-              />
-            </div>
-          </div>
-        </motion.div>
+          </motion.div>
 
+          <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} viewport={{ once: true, margin: "-100px" }} className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-32">
+            <div>
+              <div className="relative aspect-[4/3] overflow-hidden group">
+                <div className="absolute inset-0 bg-[#6B0F1A]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10" />
+                <img src={familyPhoto} alt="Solo Travel" className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" />
+              </div>
+            </div>
+            <div>
+              <span className="text-[#C9A24D] uppercase tracking-widest text-sm mb-4 block">Radical Autonomy</span>
+              <h2 className="font-serif text-4xl mb-6">Solo Travel</h2>
+              <div className="w-16 h-px bg-white/20 mb-8" />
+              <p className="text-[#F6F1EB]/70 text-lg leading-relaxed mb-8 font-light">
+                Safety, luxury, and serendipity combined. Whether you're planning your first solo trip or your next, we'll help you design an itinerary that feels aligned, intentional, and completely yours.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <ApplicationDialog
+                  defaultInterest="Solo Travel — Itinerary"
+                  trigger={
+                    <Button variant="outline" className="border-[#F6F1EB]/20 text-[#F6F1EB] hover:bg-[#F6F1EB] hover:text-[#0E0E0E] px-8 py-6 rounded-none min-w-[180px]" data-testid="button-solo-itinerary">
+                      Book My Itinerary
+                    </Button>
+                  }
+                />
+                <ApplicationDialog
+                  defaultInterest="Solo Travel — General Inquiry"
+                  trigger={
+                    <Button variant="outline" className="border-[#C9A24D]/40 text-[#C9A24D] hover:bg-[#C9A24D] hover:text-[#0E0E0E] px-8 py-6 rounded-none min-w-[180px]" data-testid="button-solo-inquire">
+                      Inquire Now
+                    </Button>
+                  }
+                />
+              </div>
+            </div>
+          </motion.div>
+        </div>
       </div>
     </div>
   );
