@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { FaultyTerminalBackground } from "@/components/FaultyTerminalBackground";
 import { LiquidEther } from "@/components/LiquidEther";
+import portraitImg from "@assets/1_1775891416699.jpg";
 
 export default function About() {
   return (
@@ -61,7 +62,7 @@ export default function About() {
           <div className="md:col-span-5">
             <div className="aspect-[3/4] bg-white/5 relative overflow-hidden">
               <img
-                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=2864&auto=format&fit=crop"
+                src={portraitImg}
                 alt="Portrait"
                 className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000 opacity-80"
               />
