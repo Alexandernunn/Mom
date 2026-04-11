@@ -256,7 +256,6 @@ export default function Home() {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <span className="block text-[#C9A24D] uppercase tracking-[0.3em] text-sm mb-6">The Epix Era</span>
             <h2 className="font-serif text-4xl md:text-6xl mb-6">Stop circling the life<br /><span className="italic text-[#F6F1EB]/80">you want.</span></h2>
             <p className="text-[#F6F1EB]/60 max-w-xl mx-auto font-light leading-relaxed mb-10">
               This is the moment you stop waiting for perfect timing and start choosing yourself with intention. Your next era begins when you decide it does.
