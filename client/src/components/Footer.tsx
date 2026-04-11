@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SiInstagram, SiYoutube, SiTiktok } from "react-icons/si";
@@ -68,9 +69,21 @@ export function Footer() {
             <div>
               <h4 className="font-serif text-[#C9A24D] mb-4">Explore</h4>
               <ul className="space-y-2 text-sm text-[#F6F1EB]/60">
-                <li className="hover:text-[#F6F1EB] cursor-pointer">About</li>
-                <li className="hover:text-[#F6F1EB] cursor-pointer">Experiences</li>
-                <li className="hover:text-[#F6F1EB] cursor-pointer">Shop</li>
+                <li>
+                  <Link href="/about">
+                    <span className="hover:text-[#F6F1EB] cursor-pointer transition-colors" data-testid="footer-link-about">About</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/experiences">
+                    <span className="hover:text-[#F6F1EB] cursor-pointer transition-colors" data-testid="footer-link-experiences">Experiences</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/shop">
+                    <span className="hover:text-[#F6F1EB] cursor-pointer transition-colors" data-testid="footer-link-shop">Shop</span>
+                  </Link>
+                </li>
               </ul>
             </div>
             <div>
