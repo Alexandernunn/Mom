@@ -15,7 +15,7 @@ export function Navigation() {
   const [location] = useLocation();
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0E0E0E]/80 backdrop-blur-md border-b border-white/5">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0E0E0E] border-b border-white/5">
       <div className="max-w-7xl mx-auto px-2 sm:px-4 md:px-6 py-3 flex flex-row items-center justify-between">
         <Link href="/">
           <img src={logoSrc} alt="Epix Era" className="h-16 md:h-20 w-auto cursor-pointer" />
