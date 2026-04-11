@@ -22,18 +22,30 @@ export default function Home() {
             allow="autoplay"
             title="Hero Background"
           />
-          {/* Three-column video layout */}
-          <div className="absolute inset-0 z-[5] opacity-55">
-            {/* Left side — skinny strip */}
+          {/* Three-column video layout — mobile: overlay, desktop: grid */}
+
+          {/* Mobile overlay layout (hidden on lg+) */}
+          <div className="absolute inset-0 z-[5] opacity-55 lg:hidden">
             <div className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: "14%" }}>
               <video src={sideVideo} autoPlay loop muted playsInline className="w-full h-full object-cover" />
             </div>
-            {/* Center — wide, overlays sides */}
             <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 overflow-hidden" style={{ width: "78%", zIndex: 2 }}>
               <video src={heroVideo} autoPlay loop muted playsInline className="w-full h-full object-cover" />
             </div>
-            {/* Right side — skinny strip */}
             <div className="absolute inset-y-0 right-0 overflow-hidden" style={{ width: "14%" }}>
+              <video src={sideVideo} autoPlay loop muted playsInline className="w-full h-full object-cover" />
+            </div>
+          </div>
+
+          {/* Desktop grid layout (hidden below lg) */}
+          <div className="absolute inset-0 z-[5] opacity-55 hidden lg:grid" style={{ gridTemplateColumns: "1fr 1.8fr 1fr", minWidth: 0 }}>
+            <div className="min-w-0 overflow-hidden">
+              <video src={sideVideo} autoPlay loop muted playsInline className="w-full h-full object-cover" />
+            </div>
+            <div className="min-w-0 overflow-hidden">
+              <video src={heroVideo} autoPlay loop muted playsInline className="w-full h-full object-cover" />
+            </div>
+            <div className="min-w-0 overflow-hidden">
               <video src={sideVideo} autoPlay loop muted playsInline className="w-full h-full object-cover" />
             </div>
           </div>
