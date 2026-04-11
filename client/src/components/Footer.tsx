@@ -4,7 +4,7 @@ import { insertSubscriberSchema, type InsertSubscriber } from "@shared/schema";
 import { useCreateSubscriber } from "@/hooks/use-subscribers";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ArrowRight } from "lucide-react";
+import { SiInstagram, SiYoutube, SiTiktok } from "react-icons/si";
 
 export function Footer() {
   const { mutate, isPending } = useCreateSubscriber();
@@ -60,10 +60,43 @@ export function Footer() {
             </div>
             <div>
               <h4 className="font-serif text-[#C9A24D] mb-4">Connect</h4>
-              <ul className="space-y-2 text-sm text-[#F6F1EB]/60">
-                <li className="hover:text-[#F6F1EB] cursor-pointer">Instagram</li>
-                <li className="hover:text-[#F6F1EB] cursor-pointer">LinkedIn</li>
-                <li className="hover:text-[#F6F1EB] cursor-pointer">Email</li>
+              <ul className="space-y-3 text-sm text-[#F6F1EB]/60">
+                <li>
+                  <a
+                    href="https://www.instagram.com/epixnichole?igsh=dHlxeWt1Z2JmNmM%3D&utm_source=qr"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 hover:text-[#C9A24D] transition-colors"
+                    data-testid="link-instagram"
+                  >
+                    <SiInstagram className="w-4 h-4" />
+                    Instagram
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://youtube.com/@theepixera?si=CkSeQ-SQCmzoWjX-"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 hover:text-[#C9A24D] transition-colors"
+                    data-testid="link-youtube"
+                  >
+                    <SiYoutube className="w-4 h-4" />
+                    YouTube
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.tiktok.com/@epixera?_r=1&_t=ZP-95RYhVnxDmo"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 hover:text-[#C9A24D] transition-colors"
+                    data-testid="link-tiktok"
+                  >
+                    <SiTiktok className="w-4 h-4" />
+                    TikTok
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
