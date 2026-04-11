@@ -30,8 +30,8 @@ export default function Home() {
             <div className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: "14%" }}>
               <video src={sideVideo} autoPlay loop muted playsInline className="w-full h-full object-cover" />
             </div>
-            <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 overflow-hidden" style={{ width: "78%", zIndex: 2 }}>
-              <img src={centerFrame} alt="Hero center frame" className="w-full h-full object-contain" />
+            <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 overflow-hidden" style={{ width: "68%", zIndex: 2 }}>
+              <img src={centerFrame} alt="Hero center frame" className="w-full h-full object-cover" />
             </div>
             <div className="absolute inset-y-0 right-0 overflow-hidden" style={{ width: "14%" }}>
               <video src={sideVideo} autoPlay loop muted playsInline className="w-full h-full object-cover" />
