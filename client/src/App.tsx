@@ -7,7 +7,6 @@ import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect } from "react";
-import { PayPalScriptProvider } from "@paypal/react-paypal-js";
 
 // Pages
 import Home from "@/pages/Home";
@@ -16,8 +15,6 @@ import Coaching from "@/pages/Coaching";
 import Experiences from "@/pages/Experiences";
 import Shop from "@/pages/Shop";
 import NotFound from "@/pages/not-found";
-
-const PAYPAL_CLIENT_ID = import.meta.env.VITE_PAYPAL_CLIENT_ID || "test";
 
 function ScrollToTop() {
   const [pathname] = useLocation();
@@ -54,21 +51,19 @@ function Router() {
 
 function App() {
   return (
-    <PayPalScriptProvider options={{ clientId: PAYPAL_CLIENT_ID, currency: "USD" }}>
-      <QueryClientProvider client={queryClient}>
-        <TooltipProvider>
-          <div className="min-h-screen bg-[#0E0E0E] text-[#F6F1EB] selection:bg-[#C9A24D] selection:text-[#0E0E0E] flex flex-col">
-            <Navigation />
-            <ScrollToTop />
-            <main className="flex-grow">
-              <Router />
-            </main>
-            <Footer />
-          </div>
-          <Toaster />
-        </TooltipProvider>
-      </QueryClientProvider>
-    </PayPalScriptProvider>
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <div className="min-h-screen bg-[#0E0E0E] text-[#F6F1EB] selection:bg-[#C9A24D] selection:text-[#0E0E0E] flex flex-col">
+          <Navigation />
+          <ScrollToTop />
+          <main className="flex-grow">
+            <Router />
+          </main>
+          <Footer />
+        </div>
+        <Toaster />
+      </TooltipProvider>
+    </QueryClientProvider>
   );
 }
 

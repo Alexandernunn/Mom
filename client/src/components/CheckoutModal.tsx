@@ -1,10 +1,36 @@
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { CheckCircle, AlertCircle, X } from "lucide-react";
-import { PayPalButtons, usePayPalScriptReducer } from "@paypal/react-paypal-js";
+import { CheckCircle, AlertCircle } from "lucide-react";
 import logoSrc from "@assets/88A518D3-7625-49B7-98A2-1C5F1B5906B1_1775914363475.png";
+
+declare global {
+  interface Window {
+    paypal?: {
+      createInstance: (options: {
+        clientId: string;
+        components?: string[];
+        pageType?: string;
+        locale?: string;
+      }) => Promise<{
+        findEligibleMethods: (opts: { currencyCode: string }) => Promise<{
+          isEligible: (method: string) => boolean;
+        }>;
+        createPayPalOneTimePaymentSession: (callbacks: {
+          onApprove: (data: { orderId: string }) => Promise<void>;
+          onCancel: (data: unknown) => void;
+          onError: (error: unknown) => void;
+        }) => {
+          start: (
+            opts: { presentationMode: string },
+            createOrder: Promise<{ orderId: string }>
+          ) => Promise<void>;
+        };
+      }>;
+    };
+  }
+}
 
 export interface CheckoutProduct {
   name: string;
@@ -48,7 +74,6 @@ function Field({
   type = "text",
   value,
   onChange,
-  required = true,
   placeholder,
 }: {
   label: string;
@@ -56,7 +81,6 @@ function Field({
   type?: string;
   value: string;
   onChange: (name: keyof FormData, val: string) => void;
-  required?: boolean;
   placeholder?: string;
 }) {
   return (
@@ -68,7 +92,7 @@ function Field({
         type={type}
         value={value}
         onChange={(e) => onChange(name, e.target.value)}
-        required={required}
+        required
         placeholder={placeholder}
         className="bg-white/5 border-white/10 focus:border-[#C9A24D] text-[#F6F1EB] rounded-none h-10 placeholder:text-[#F6F1EB]/25"
         data-testid={`input-checkout-${name}`}
@@ -77,7 +101,7 @@ function Field({
   );
 }
 
-function PayPalSection({
+function PayPalV6Button({
   product,
   formData,
   onSuccess,
@@ -88,8 +112,131 @@ function PayPalSection({
   onSuccess: () => void;
   onError: (msg?: string) => void;
 }) {
-  const [{ isPending }] = usePayPalScriptReducer();
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [loading, setLoading] = useState(true);
   const clientId = import.meta.env.VITE_PAYPAL_CLIENT_ID;
+
+  useEffect(() => {
+    if (!clientId) {
+      setLoading(false);
+      return;
+    }
+
+    let mounted = true;
+
+    const loadScript = (): Promise<void> =>
+      new Promise((resolve, reject) => {
+        if (document.getElementById("paypal-v6-sdk")) {
+          resolve();
+          return;
+        }
+        const script = document.createElement("script");
+        script.id = "paypal-v6-sdk";
+        script.src = "https://www.paypal.com/web-sdk/v6/core";
+        script.onload = () => resolve();
+        script.onerror = () => reject(new Error("Failed to load PayPal SDK"));
+        document.head.appendChild(script);
+      });
+
+    async function init() {
+      try {
+        await loadScript();
+        if (!mounted || !window.paypal) return;
+
+        const sdkInstance = await window.paypal.createInstance({
+          clientId,
+          components: ["paypal-payments"],
+          pageType: "checkout",
+        });
+
+        if (!mounted) return;
+
+        const methods = await sdkInstance.findEligibleMethods({ currencyCode: "USD" });
+
+        if (!mounted) return;
+
+        if (!methods.isEligible("paypal")) {
+          onError("PayPal is not available. Please contact us to complete your purchase.");
+          setLoading(false);
+          return;
+        }
+
+        const session = sdkInstance.createPayPalOneTimePaymentSession({
+          onApprove: async (data) => {
+            try {
+              const res = await fetch("/api/paypal/capture-order", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ orderId: data.orderId }),
+              });
+              if (!res.ok) throw new Error("Capture failed");
+              onSuccess();
+            } catch {
+              onError("Payment could not be completed. Please try again.");
+            }
+          },
+          onCancel: () => {
+            onError("Payment cancelled. Click 'Try Again' to retry.");
+          },
+          onError: () => {
+            onError("Something went wrong with PayPal. Please try again.");
+          },
+        });
+
+        if (containerRef.current && mounted) {
+          const btn = document.createElement("paypal-button");
+          containerRef.current.innerHTML = "";
+          containerRef.current.appendChild(btn);
+
+          btn.addEventListener("click", () => {
+            const createOrderPromise = fetch("/api/paypal/create-order", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                amount: product.price.toFixed(2),
+                currency: "USD",
+                description: product.name,
+                ...(product.type === "physical" && formData.address
+                  ? {
+                      shipping: {
+                        name: { full_name: formData.fullName },
+                        address: {
+                          address_line_1: formData.address,
+                          admin_area_2: formData.city,
+                          admin_area_1: formData.state,
+                          postal_code: formData.zip,
+                          country_code: formData.country || "US",
+                        },
+                      },
+                    }
+                  : {}),
+              }),
+            })
+              .then((r) => r.json())
+              .then((d: { id: string }) => ({ orderId: d.id }));
+
+            session
+              .start({ presentationMode: "auto" }, createOrderPromise)
+              .catch(() => onError("Payment start failed. Please try again."));
+          });
+
+          setLoading(false);
+        }
+      } catch {
+        if (mounted) onError("Failed to load PayPal. Please refresh and try again.");
+        setLoading(false);
+      }
+    }
+
+    init();
+
+    return () => {
+      mounted = false;
+      if (containerRef.current) {
+        containerRef.current.innerHTML = "";
+      }
+    };
+  }, []);
 
   if (!clientId) {
     return (
@@ -105,14 +252,8 @@ function PayPalSection({
   return (
     <div className="space-y-6">
       <div className="text-center space-y-2">
-        <img
-          src={logoSrc}
-          alt="The Epix Era"
-          className="h-16 w-auto mx-auto"
-        />
-        <p className="text-[#F6F1EB]/60 text-sm">
-          Secure payment via PayPal
-        </p>
+        <img src={logoSrc} alt="The Epix Era" className="h-16 w-auto mx-auto" />
+        <p className="text-[#F6F1EB]/60 text-sm">Secure checkout via PayPal</p>
       </div>
 
       <div className="border-t border-white/10 pt-4 space-y-2">
@@ -126,58 +267,13 @@ function PayPalSection({
         </div>
       </div>
 
-      {isPending ? (
-        <div className="flex justify-center py-4">
+      {loading && (
+        <div className="flex justify-center py-6">
           <div className="w-6 h-6 border-2 border-[#C9A24D] border-t-transparent rounded-full animate-spin" />
         </div>
-      ) : (
-        <div className="rounded-none overflow-hidden">
-          <PayPalButtons
-            style={{
-              color: "black",
-              label: "pay",
-              shape: "rect",
-              height: 50,
-            }}
-            createOrder={(_data, actions) => {
-              return actions.order.create({
-                intent: "CAPTURE",
-                purchase_units: [
-                  {
-                    description: product.name,
-                    amount: {
-                      currency_code: "USD",
-                      value: product.price.toFixed(2),
-                    },
-                    ...(product.type === "physical" && formData.address
-                      ? {
-                          shipping: {
-                            name: { full_name: formData.fullName },
-                            address: {
-                              address_line_1: formData.address,
-                              admin_area_2: formData.city,
-                              admin_area_1: formData.state,
-                              postal_code: formData.zip,
-                              country_code: formData.country || "US",
-                            },
-                          },
-                        }
-                      : {}),
-                  },
-                ],
-              });
-            }}
-            onApprove={async (_data, actions) => {
-              if (actions.order) {
-                await actions.order.capture();
-              }
-              onSuccess();
-            }}
-            onError={() => onError("Payment failed. Please try again.")}
-            onCancel={() => onError("Payment cancelled. You can try again.")}
-          />
-        </div>
       )}
+
+      <div ref={containerRef} className={loading ? "hidden" : "w-full"} />
     </div>
   );
 }
@@ -185,7 +281,7 @@ function PayPalSection({
 export function CheckoutModal({ open, onClose, product }: CheckoutModalProps) {
   const [step, setStep] = useState<Step>("form");
   const [form, setForm] = useState<FormData>(emptyForm);
-  const [errorMsg, setErrorMsg] = useState<string>("");
+  const [errorMsg, setErrorMsg] = useState("");
 
   const handleField = (name: keyof FormData, val: string) => {
     setForm((prev) => ({ ...prev, [name]: val }));
@@ -196,9 +292,7 @@ export function CheckoutModal({ open, onClose, product }: CheckoutModalProps) {
     setStep("payment");
   };
 
-  const handleSuccess = () => {
-    setStep("success");
-  };
+  const handleSuccess = () => setStep("success");
 
   const handleError = (msg?: string) => {
     setErrorMsg(msg || "Something went wrong. Please try again.");
@@ -242,69 +336,23 @@ export function CheckoutModal({ open, onClose, product }: CheckoutModalProps) {
                 <p className="text-[#F6F1EB]/50 text-xs uppercase tracking-widest mb-2">
                   Contact Information
                 </p>
-
-                <Field
-                  label="Email Address"
-                  name="email"
-                  type="email"
-                  value={form.email}
-                  onChange={handleField}
-                  placeholder="you@example.com"
-                />
-                <Field
-                  label="Phone Number"
-                  name="phone"
-                  type="tel"
-                  value={form.phone}
-                  onChange={handleField}
-                  placeholder="+1 (555) 000-0000"
-                />
+                <Field label="Email Address" name="email" type="email" value={form.email} onChange={handleField} placeholder="you@example.com" />
+                <Field label="Phone Number" name="phone" type="tel" value={form.phone} onChange={handleField} placeholder="+1 (555) 000-0000" />
 
                 {product.type === "physical" && (
                   <>
                     <p className="text-[#F6F1EB]/50 text-xs uppercase tracking-widest pt-2 mb-2">
                       Shipping Address
                     </p>
-                    <Field
-                      label="Full Name"
-                      name="fullName"
-                      value={form.fullName}
-                      onChange={handleField}
-                    />
-                    <Field
-                      label="Street Address"
-                      name="address"
-                      value={form.address}
-                      onChange={handleField}
-                    />
+                    <Field label="Full Name" name="fullName" value={form.fullName} onChange={handleField} />
+                    <Field label="Street Address" name="address" value={form.address} onChange={handleField} />
                     <div className="grid grid-cols-2 gap-3">
-                      <Field
-                        label="City"
-                        name="city"
-                        value={form.city}
-                        onChange={handleField}
-                      />
-                      <Field
-                        label="State"
-                        name="state"
-                        value={form.state}
-                        onChange={handleField}
-                      />
+                      <Field label="City" name="city" value={form.city} onChange={handleField} />
+                      <Field label="State" name="state" value={form.state} onChange={handleField} />
                     </div>
                     <div className="grid grid-cols-2 gap-3">
-                      <Field
-                        label="ZIP Code"
-                        name="zip"
-                        value={form.zip}
-                        onChange={handleField}
-                      />
-                      <Field
-                        label="Country"
-                        name="country"
-                        value={form.country}
-                        onChange={handleField}
-                        placeholder="US"
-                      />
+                      <Field label="ZIP Code" name="zip" value={form.zip} onChange={handleField} />
+                      <Field label="Country" name="country" value={form.country} onChange={handleField} placeholder="US" />
                     </div>
                   </>
                 )}
@@ -327,7 +375,7 @@ export function CheckoutModal({ open, onClose, product }: CheckoutModalProps) {
                 exit={{ opacity: 0, x: -10 }}
                 transition={{ duration: 0.25 }}
               >
-                <PayPalSection
+                <PayPalV6Button
                   product={product}
                   formData={form}
                   onSuccess={handleSuccess}
@@ -354,7 +402,8 @@ export function CheckoutModal({ open, onClose, product }: CheckoutModalProps) {
                 <div>
                   <h3 className="font-serif text-2xl text-[#F6F1EB] mb-2">Order Confirmed</h3>
                   <p className="text-[#F6F1EB]/60 text-sm leading-relaxed">
-                    Thank you for your purchase of <span className="text-[#C9A24D]">{product.name}</span>.{" "}
+                    Thank you for your purchase of{" "}
+                    <span className="text-[#C9A24D]">{product.name}</span>.{" "}
                     {product.type === "digital"
                       ? "You'll receive your digital product details at your email shortly."
                       : "Your order is being prepared and will ship to the address provided."}
