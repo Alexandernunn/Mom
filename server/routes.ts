@@ -4,7 +4,18 @@ import { storage } from "./storage";
 import { api } from "@shared/routes";
 import { z } from "zod";
 
-const PAYPAL_BASE = "https://api-m.paypal.com";
+// Server-side product catalog — prices are authoritative here, never trust the client
+const PRODUCT_CATALOG: Record<string, { price: number; description: string; type: "digital" | "physical" }> = {
+  "epix-era-transform":  { price: 97.00,  description: "The Epix Era Transform",  type: "digital"  },
+  "sovereign-hoodie":    { price: 128.00, description: "The Sovereign Hoodie",    type: "physical" },
+  "obsidian-hoodie":     { price: 128.00, description: "The Obsidian Hoodie",     type: "physical" },
+};
+
+// PayPal environment: defaults to sandbox for safety; set PAYPAL_ENV=live for production
+const IS_LIVE = process.env.PAYPAL_ENV === "live";
+const PAYPAL_BASE = IS_LIVE
+  ? "https://api-m.paypal.com"
+  : "https://api-m.sandbox.paypal.com";
 
 async function getPayPalAccessToken(): Promise<string> {
   const clientId = process.env.VITE_PAYPAL_CLIENT_ID;
@@ -75,12 +86,12 @@ export async function registerRoutes(
   });
 
   // PayPal — Create Order
+  // Price and description are looked up from the server-side catalog by productId.
+  // Client-submitted amounts are never trusted.
   app.post("/api/paypal/create-order", async (req, res) => {
     try {
-      const { amount, currency, description, shipping } = req.body as {
-        amount: string;
-        currency?: string;
-        description: string;
+      const { productId, shipping } = req.body as {
+        productId: string;
         shipping?: {
           name: { full_name: string };
           address: {
@@ -93,17 +104,22 @@ export async function registerRoutes(
         };
       };
 
+      const product = PRODUCT_CATALOG[productId];
+      if (!product) {
+        return res.status(400).json({ message: "Unknown product" });
+      }
+
       const accessToken = await getPayPalAccessToken();
 
       const purchaseUnit: Record<string, unknown> = {
-        description,
+        description: product.description,
         amount: {
-          currency_code: currency || "USD",
-          value: amount,
+          currency_code: "USD",
+          value: product.price.toFixed(2),
         },
       };
 
-      if (shipping) {
+      if (product.type === "physical" && shipping) {
         purchaseUnit.shipping = shipping;
       }
 

@@ -32,7 +32,15 @@ declare global {
   }
 }
 
+// VITE_PAYPAL_ENV=live → production SDK/API; anything else → sandbox
+const IS_LIVE = import.meta.env.VITE_PAYPAL_ENV === "live";
+const PAYPAL_SDK_URL = IS_LIVE
+  ? "https://www.paypal.com/web-sdk/v6/core"
+  : "https://www.sandbox.paypal.com/web-sdk/v6/core";
+
 export interface CheckoutProduct {
+  /** Must match a key in the server-side PRODUCT_CATALOG */
+  productId: string;
   name: string;
   price: number;
   type: "digital" | "physical";
@@ -132,7 +140,7 @@ function PayPalV6Button({
         }
         const script = document.createElement("script");
         script.id = "paypal-v6-sdk";
-        script.src = "https://www.paypal.com/web-sdk/v6/core";
+        script.src = PAYPAL_SDK_URL;
         script.onload = () => resolve();
         script.onerror = () => reject(new Error("Failed to load PayPal SDK"));
         document.head.appendChild(script);
@@ -189,13 +197,12 @@ function PayPalV6Button({
           containerRef.current.appendChild(btn);
 
           btn.addEventListener("click", () => {
+            // productId is sent — server looks up the authoritative price
             const createOrderPromise = fetch("/api/paypal/create-order", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({
-                amount: product.price.toFixed(2),
-                currency: "USD",
-                description: product.name,
+                productId: product.productId,
                 ...(product.type === "physical" && formData.address
                   ? {
                       shipping: {
@@ -215,8 +222,9 @@ function PayPalV6Button({
               .then((r) => r.json())
               .then((d: { id: string }) => ({ orderId: d.id }));
 
+            // Force popup — no redirects
             session
-              .start({ presentationMode: "auto" }, createOrderPromise)
+              .start({ presentationMode: "popup" }, createOrderPromise)
               .catch(() => onError("Payment start failed. Please try again."));
           });
 

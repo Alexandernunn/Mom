@@ -14,6 +14,7 @@ import cardImage from "@assets/IMG_9304_1775996464641.jpeg";
 const products = [
   {
     id: 1,
+    productId: "sovereign-hoodie",
     name: "The Sovereign Hoodie",
     subtitle: "Champagne Edition",
     price: 128,
@@ -24,6 +25,7 @@ const products = [
   },
   {
     id: 2,
+    productId: "obsidian-hoodie",
     name: "The Obsidian Hoodie",
     subtitle: "Midnight Edition",
     price: 128,
@@ -94,7 +96,7 @@ export default function Shop() {
               <FancyButton
                 variant="gold"
                 showArrow
-                onClick={() => openCheckout({ name: "The Epix Era Transform", price: 97, type: "digital" })}
+                onClick={() => openCheckout({ productId: "epix-era-transform", name: "The Epix Era Transform", price: 97, type: "digital" })}
                 data-testid="button-purchase-transform"
               >
                 Purchase Now
@@ -162,7 +164,7 @@ export default function Shop() {
 
                 <FancyButton
                   variant="primary"
-                  onClick={() => openCheckout({ name: product.name, price: product.price, type: "physical" })}
+                  onClick={() => openCheckout({ productId: product.productId, name: product.name, price: product.price, type: "physical" })}
                   className="w-full"
                   data-testid={`button-buy-${product.id}`}
                 >
