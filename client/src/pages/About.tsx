@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { useLocation } from "wouter";
 import { Link } from "wouter";
 import { FancyButton } from "@/components/FancyButton";
-import portraitImg from "@assets/88A518D3-7625-49B7-98A2-1C5F1B5906B1_1775914363475.png";
+import portraitVideo from "@assets/IMG_4804_1775995880554.MOV";
 import { ApplicationDialog } from "@/components/ApplicationDialog";
 
 export default function About() {
@@ -30,10 +30,13 @@ export default function About() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12">
           <div className="md:col-span-5">
             <div className="aspect-[3/4] bg-white/5 relative overflow-hidden">
-              <img
-                src={portraitImg}
-                alt="Portrait"
-                className="w-full h-full object-cover hover:grayscale transition-all duration-1000 opacity-80"
+              <video
+                src={portraitVideo}
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="w-full h-full object-contain"
               />
             </div>
           </div>
