@@ -84,6 +84,19 @@ export default function Shop() {
           <p className="text-[#F6F1EB]/60 max-w-xl mx-auto text-sm md:text-base">Curated pieces for women who design their lives with intention.</p>
         </motion.div>
 
+        <div className="flex justify-center mb-12 md:mb-16">
+          <div className="w-full max-w-sm md:max-w-md overflow-hidden border border-white/10 bg-white/5">
+            <img
+              src={cardImage}
+              alt="Epix Era card artwork"
+              loading="eager"
+              decoding="auto"
+              fetchPriority="high"
+              className="w-full h-full object-contain"
+            />
+          </div>
+        </div>
+
         {/* Digital product */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -91,50 +104,35 @@ export default function Shop() {
           viewport={{ once: true }}
           className="bg-[#050505] border border-white/5 p-6 sm:p-8 md:p-12 mb-12 md:mb-24"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-center">
-            <div>
-              <div className="inline-block bg-[#C9A24D] text-[#0E0E0E] text-xs font-bold px-4 py-2 uppercase tracking-widest mb-5 md:mb-6">
-                Digital Product
-              </div>
-              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl mb-3 md:mb-4">The Epix Era Transform</h2>
-              <p className="text-[#C9A24D] text-xl md:text-2xl font-light mb-5 md:mb-6">$97.00</p>
-              <p className="text-[#F6F1EB]/70 mb-6 md:mb-8 leading-relaxed text-sm md:text-base">
-                A comprehensive digital guide and workbook designed to help you deconstruct your current obligations and reconstruct a life of purpose, luxury, and alignment.
-              </p>
-              <ul className="space-y-2 md:space-y-3 mb-6 md:mb-8">
-                {[
-                  "30-Day Digital Workbook",
-                  "Audio Guidance Modules",
-                  "The 'Saying No' Template Library",
-                  "Vision Casting Framework"
-                ].map((item, i) => (
-                  <li key={i} className="flex items-center gap-3 text-[#F6F1EB]/80 text-sm md:text-base">
-                    <Check className="w-4 h-4 text-[#C9A24D] shrink-0" /> {item}
-                  </li>
-                ))}
-              </ul>
-              <FancyButton
-                variant="gold"
-                showArrow
-                onClick={() => openCheckout({ productId: "epix-era-transform", name: "The Epix Era Transform", price: 97, type: "digital" })}
-                data-testid="button-purchase-transform"
-              >
-                Purchase Now
-              </FancyButton>
+          <div>
+            <div className="inline-block bg-[#C9A24D] text-[#0E0E0E] text-xs font-bold px-4 py-2 uppercase tracking-widest mb-5 md:mb-6">
+              Digital Product
             </div>
-
-            <div className="flex justify-center lg:justify-end">
-              <div className="w-full max-w-sm md:max-w-md overflow-hidden border border-white/10 bg-white/5">
-                <img
-                  src={cardImage}
-                  alt="Epix Era card artwork"
-                  loading="eager"
-                  decoding="auto"
-                  fetchPriority="high"
-                  className="w-full h-full object-contain"
-                />
-              </div>
-            </div>
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl mb-3 md:mb-4">The Epix Era Transform</h2>
+            <p className="text-[#C9A24D] text-xl md:text-2xl font-light mb-5 md:mb-6">$97.00</p>
+            <p className="text-[#F6F1EB]/70 mb-6 md:mb-8 leading-relaxed text-sm md:text-base">
+              A comprehensive digital guide and workbook designed to help you deconstruct your current obligations and reconstruct a life of purpose, luxury, and alignment.
+            </p>
+            <ul className="space-y-2 md:space-y-3 mb-6 md:mb-8">
+              {[
+                "30-Day Digital Workbook",
+                "Audio Guidance Modules",
+                "The 'Saying No' Template Library",
+                "Vision Casting Framework"
+              ].map((item, i) => (
+                <li key={i} className="flex items-center gap-3 text-[#F6F1EB]/80 text-sm md:text-base">
+                  <Check className="w-4 h-4 text-[#C9A24D] shrink-0" /> {item}
+                </li>
+              ))}
+            </ul>
+            <FancyButton
+              variant="gold"
+              showArrow
+              onClick={() => openCheckout({ productId: "epix-era-transform", name: "The Epix Era Transform", price: 97, type: "digital" })}
+              data-testid="button-purchase-transform"
+            >
+              Purchase Now
+            </FancyButton>
           </div>
         </motion.div>
 
