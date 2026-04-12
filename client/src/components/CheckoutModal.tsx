@@ -1,41 +1,10 @@
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle, AlertCircle } from "lucide-react";
+import { PayPalButtons, usePayPalScriptReducer } from "@paypal/react-paypal-js";
 import logoSrc from "@assets/88A518D3-7625-49B7-98A2-1C5F1B5906B1_1775914363475.png";
-
-declare global {
-  interface Window {
-    paypal?: {
-      createInstance: (options: {
-        clientId: string;
-        components?: string[];
-        pageType?: string;
-        locale?: string;
-      }) => Promise<{
-        findEligibleMethods: (opts: { currencyCode: string }) => Promise<{
-          isEligible: (method: string) => boolean;
-        }>;
-        createPayPalOneTimePaymentSession: (callbacks: {
-          onApprove: (data: { orderId: string }) => Promise<void>;
-          onCancel: (data: unknown) => void;
-          onError: (error: unknown) => void;
-        }) => {
-          start: (
-            opts: { presentationMode: string },
-            createOrder: Promise<{ orderId: string }>
-          ) => Promise<void>;
-        };
-      }>;
-    };
-  }
-}
-
-// PayPal SDK v6 URL — determined by which Client ID is configured.
-// Live client IDs use www.paypal.com; sandbox IDs use www.sandbox.paypal.com.
-// Switch to the sandbox URL if testing with a sandbox client ID.
-const PAYPAL_SDK_URL = "https://www.paypal.com/web-sdk/v6/core";
 
 export interface CheckoutProduct {
   /** Must match a key in the server-side PRODUCT_CATALOG */
@@ -108,7 +77,7 @@ function Field({
   );
 }
 
-function PayPalV6Button({
+function PayPalSection({
   product,
   formData,
   onSuccess,
@@ -119,131 +88,8 @@ function PayPalV6Button({
   onSuccess: () => void;
   onError: (msg?: string) => void;
 }) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [loading, setLoading] = useState(true);
+  const [{ isPending }] = usePayPalScriptReducer();
   const clientId = import.meta.env.VITE_PAYPAL_CLIENT_ID;
-
-  useEffect(() => {
-    if (!clientId) {
-      setLoading(false);
-      return;
-    }
-
-    let mounted = true;
-
-    const loadScript = (): Promise<void> =>
-      new Promise((resolve, reject) => {
-        if (document.getElementById("paypal-v6-sdk")) {
-          resolve();
-          return;
-        }
-        const script = document.createElement("script");
-        script.id = "paypal-v6-sdk";
-        script.src = PAYPAL_SDK_URL;
-        script.onload = () => resolve();
-        script.onerror = () => reject(new Error("Failed to load PayPal SDK"));
-        document.head.appendChild(script);
-      });
-
-    async function init() {
-      try {
-        await loadScript();
-        if (!mounted || !window.paypal) return;
-
-        const sdkInstance = await window.paypal.createInstance({
-          clientId,
-          components: ["paypal-payments"],
-          pageType: "checkout",
-        });
-
-        if (!mounted) return;
-
-        const methods = await sdkInstance.findEligibleMethods({ currencyCode: "USD" });
-
-        if (!mounted) return;
-
-        if (!methods.isEligible("paypal")) {
-          onError("PayPal is not available. Please contact us to complete your purchase.");
-          setLoading(false);
-          return;
-        }
-
-        const session = sdkInstance.createPayPalOneTimePaymentSession({
-          onApprove: async (data) => {
-            try {
-              const res = await fetch("/api/paypal/capture-order", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ orderId: data.orderId }),
-              });
-              if (!res.ok) throw new Error("Capture failed");
-              onSuccess();
-            } catch {
-              onError("Payment could not be completed. Please try again.");
-            }
-          },
-          onCancel: () => {
-            onError("Payment cancelled. Click 'Try Again' to retry.");
-          },
-          onError: () => {
-            onError("Something went wrong with PayPal. Please try again.");
-          },
-        });
-
-        if (containerRef.current && mounted) {
-          const btn = document.createElement("paypal-button");
-          containerRef.current.innerHTML = "";
-          containerRef.current.appendChild(btn);
-
-          btn.addEventListener("click", () => {
-            // productId is sent — server looks up the authoritative price
-            const createOrderPromise = fetch("/api/paypal/create-order", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                productId: product.productId,
-                ...(product.type === "physical" && formData.address
-                  ? {
-                      shipping: {
-                        name: { full_name: formData.fullName },
-                        address: {
-                          address_line_1: formData.address,
-                          admin_area_2: formData.city,
-                          admin_area_1: formData.state,
-                          postal_code: formData.zip,
-                          country_code: formData.country || "US",
-                        },
-                      },
-                    }
-                  : {}),
-              }),
-            })
-              .then((r) => r.json())
-              .then((d: { id: string }) => ({ orderId: d.id }));
-
-            // Force popup — no redirects
-            session
-              .start({ presentationMode: "popup" }, createOrderPromise)
-              .catch(() => onError("Payment start failed. Please try again."));
-          });
-
-          setLoading(false);
-        }
-      } catch {
-        if (mounted) onError("Failed to load PayPal. Please refresh and try again.");
-        setLoading(false);
-      }
-    }
-
-    init();
-
-    return () => {
-      mounted = false;
-      if (containerRef.current) {
-        containerRef.current.innerHTML = "";
-      }
-    };
-  }, []);
 
   if (!clientId) {
     return (
@@ -260,7 +106,7 @@ function PayPalV6Button({
     <div className="space-y-6">
       <div className="text-center space-y-2">
         <img src={logoSrc} alt="The Epix Era" className="h-16 w-auto mx-auto" />
-        <p className="text-[#F6F1EB]/60 text-sm">Secure checkout via PayPal</p>
+        <p className="text-[#F6F1EB]/60 text-sm">Secure payment via PayPal</p>
       </div>
 
       <div className="border-t border-white/10 pt-4 space-y-2">
@@ -274,13 +120,50 @@ function PayPalV6Button({
         </div>
       </div>
 
-      {loading && (
-        <div className="flex justify-center py-6">
+      {isPending ? (
+        <div className="flex justify-center py-4">
           <div className="w-6 h-6 border-2 border-[#C9A24D] border-t-transparent rounded-full animate-spin" />
         </div>
-      )}
+      ) : (
+        <PayPalButtons
+          style={{ color: "black", label: "pay", shape: "rect", height: 50 }}
+          createOrder={(_data, actions) => {
+            const purchaseUnit: Record<string, unknown> = {
+              description: product.name,
+              amount: {
+                currency_code: "USD",
+                value: product.price.toFixed(2),
+              },
+            };
 
-      <div ref={containerRef} className={loading ? "hidden" : "w-full"} />
+            if (product.type === "physical" && formData.address) {
+              purchaseUnit.shipping = {
+                name: { full_name: formData.fullName },
+                address: {
+                  address_line_1: formData.address,
+                  admin_area_2: formData.city,
+                  admin_area_1: formData.state,
+                  postal_code: formData.zip,
+                  country_code: formData.country || "US",
+                },
+              };
+            }
+
+            return actions.order.create({
+              intent: "CAPTURE",
+              purchase_units: [purchaseUnit],
+            });
+          }}
+          onApprove={async (_data, actions) => {
+            if (actions.order) {
+              await actions.order.capture();
+            }
+            onSuccess();
+          }}
+          onError={() => onError("Payment failed. Please try again.")}
+          onCancel={() => onError("Payment cancelled. You can try again.")}
+        />
+      )}
     </div>
   );
 }
@@ -382,7 +265,7 @@ export function CheckoutModal({ open, onClose, product }: CheckoutModalProps) {
                 exit={{ opacity: 0, x: -10 }}
                 transition={{ duration: 0.25 }}
               >
-                <PayPalV6Button
+                <PayPalSection
                   product={product}
                   formData={form}
                   onSuccess={handleSuccess}
