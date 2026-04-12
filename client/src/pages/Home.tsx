@@ -240,7 +240,7 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row gap-4 md:gap-5 justify-center">
               <a href="https://cal.com/theepixera/15min" target="_blank" rel="noopener noreferrer">
                 <FancyButton variant="gold" showArrow data-testid="button-cta-begin">
-                  Begin Your Transform
+                  Begin Your Reset
                 </FancyButton>
               </a>
               <Link href="/experiences">
