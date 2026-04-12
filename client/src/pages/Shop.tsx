@@ -1,9 +1,9 @@
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
 import { AnimatedBackground } from "@/components/AnimatedBackground";
 import { FancyButton } from "@/components/FancyButton";
 import { useState } from "react";
+import { CheckoutModal, CheckoutProduct } from "@/components/CheckoutModal";
 
 import hoodieCreamFront from "@assets/99AB4F80-7D0A-4CCE-9ECE-4C271D6C4BEA_1767910525812.png";
 import hoodieCreamBack from "@assets/A6A4BBBD-7831-425C-9B07-F8A21F66F5FC_1767910525813.png";
@@ -35,15 +35,18 @@ const products = [
 ];
 
 export default function Shop() {
-  const { toast } = useToast();
   const [hoveredProduct, setHoveredProduct] = useState<number | null>(null);
+  const [checkout, setCheckout] = useState<{ open: boolean; product: CheckoutProduct }>({
+    open: false,
+    product: { name: "", price: 0, type: "digital" },
+  });
 
-  const handlePurchase = (productName: string) => {
-    toast({
-      title: "Added to cart",
-      description: `${productName} - Redirecting to checkout...`,
-      className: "bg-[#0E0E0E] border-[#C9A24D] text-[#F6F1EB]"
-    });
+  const openCheckout = (product: CheckoutProduct) => {
+    setCheckout({ open: true, product });
+  };
+
+  const closeCheckout = () => {
+    setCheckout((prev) => ({ ...prev, open: false }));
   };
 
   return (
@@ -71,7 +74,7 @@ export default function Shop() {
               <div className="inline-block bg-[#C9A24D] text-[#0E0E0E] text-xs font-bold px-4 py-2 uppercase tracking-widest mb-6">
                 Digital Product
               </div>
-              <h2 className="font-serif text-4xl mb-4">The Epix Era Reset</h2>
+              <h2 className="font-serif text-4xl mb-4">The Epix Era Transform</h2>
               <p className="text-[#C9A24D] text-2xl font-light mb-6">$97.00</p>
               <p className="text-[#F6F1EB]/70 mb-8 leading-relaxed">
                 A comprehensive digital guide and workbook designed to help you deconstruct your current obligations and reconstruct a life of purpose, luxury, and alignment.
@@ -91,8 +94,8 @@ export default function Shop() {
               <FancyButton
                 variant="gold"
                 showArrow
-                onClick={() => handlePurchase("The Epix Era Transform")}
-                data-testid="button-purchase-reset"
+                onClick={() => openCheckout({ name: "The Epix Era Transform", price: 97, type: "digital" })}
+                data-testid="button-purchase-transform"
               >
                 Purchase Now
               </FancyButton>
@@ -159,7 +162,7 @@ export default function Shop() {
 
                 <FancyButton
                   variant="primary"
-                  onClick={() => handlePurchase(product.name)}
+                  onClick={() => openCheckout({ name: product.name, price: product.price, type: "physical" })}
                   className="w-full"
                   data-testid={`button-buy-${product.id}`}
                 >
@@ -170,6 +173,12 @@ export default function Shop() {
           ))}
         </div>
       </div>
+
+      <CheckoutModal
+        open={checkout.open}
+        onClose={closeCheckout}
+        product={checkout.product}
+      />
     </div>
   );
 }
