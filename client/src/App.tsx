@@ -19,7 +19,7 @@ import NotFound from "@/pages/not-found";
 
 // PayPal client ID drives sandbox vs live automatically — no extra env vars needed.
 // Sandbox client IDs connect to PayPal's sandbox; live client IDs connect to production.
-const PAYPAL_CLIENT_ID = import.meta.env.VITE_PAYPAL_CLIENT_ID || "test";
+const PAYPAL_CLIENT_ID = import.meta.env.VITE_PAYPAL_CLIENT_ID as string | undefined;
 
 function ScrollToTop() {
   const [pathname] = useLocation();
@@ -54,22 +54,33 @@ function Router() {
   );
 }
 
+function AppContent() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <div className="min-h-screen bg-[#0E0E0E] text-[#F6F1EB] selection:bg-[#C9A24D] selection:text-[#0E0E0E] flex flex-col">
+          <Navigation />
+          <ScrollToTop />
+          <main className="flex-grow">
+            <Router />
+          </main>
+          <Footer />
+        </div>
+        <Toaster />
+      </TooltipProvider>
+    </QueryClientProvider>
+  );
+}
+
 function App() {
+  if (!PAYPAL_CLIENT_ID) {
+    // PayPal checkout unavailable until VITE_PAYPAL_CLIENT_ID is set
+    return <AppContent />;
+  }
+
   return (
     <PayPalScriptProvider options={{ clientId: PAYPAL_CLIENT_ID, currency: "USD" }}>
-      <QueryClientProvider client={queryClient}>
-        <TooltipProvider>
-          <div className="min-h-screen bg-[#0E0E0E] text-[#F6F1EB] selection:bg-[#C9A24D] selection:text-[#0E0E0E] flex flex-col">
-            <Navigation />
-            <ScrollToTop />
-            <main className="flex-grow">
-              <Router />
-            </main>
-            <Footer />
-          </div>
-          <Toaster />
-        </TooltipProvider>
-      </QueryClientProvider>
+      <AppContent />
     </PayPalScriptProvider>
   );
 }
