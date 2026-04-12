@@ -18,6 +18,7 @@ interface CheckoutModalProps {
   open: boolean;
   onClose: () => void;
   product: CheckoutProduct;
+  onSuccess?: () => void;
 }
 
 type Step = "form" | "payment" | "success" | "error";
@@ -168,7 +169,7 @@ function PayPalSection({
   );
 }
 
-export function CheckoutModal({ open, onClose, product }: CheckoutModalProps) {
+export function CheckoutModal({ open, onClose, product, onSuccess }: CheckoutModalProps) {
   const [step, setStep] = useState<Step>("form");
   const [form, setForm] = useState<FormData>(emptyForm);
   const [errorMsg, setErrorMsg] = useState("");
@@ -182,7 +183,10 @@ export function CheckoutModal({ open, onClose, product }: CheckoutModalProps) {
     setStep("payment");
   };
 
-  const handleSuccess = () => setStep("success");
+  const handleSuccess = () => {
+    setStep("success");
+    onSuccess?.();
+  };
 
   const handleError = (msg?: string) => {
     setErrorMsg(msg || "Something went wrong. Please try again.");

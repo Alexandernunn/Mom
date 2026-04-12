@@ -5,6 +5,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
+import { CartDrawer } from "@/components/CartDrawer";
+import { CartProvider } from "@/context/CartContext";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect } from "react";
 import { PayPalScriptProvider } from "@paypal/react-paypal-js";
@@ -57,17 +59,20 @@ function Router() {
 function AppContent() {
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <div className="min-h-screen bg-[#0E0E0E] text-[#F6F1EB] selection:bg-[#C9A24D] selection:text-[#0E0E0E] flex flex-col">
-          <Navigation />
-          <ScrollToTop />
-          <main className="flex-grow">
-            <Router />
-          </main>
-          <Footer />
-        </div>
-        <Toaster />
-      </TooltipProvider>
+      <CartProvider>
+        <TooltipProvider>
+          <div className="min-h-screen bg-[#0E0E0E] text-[#F6F1EB] selection:bg-[#C9A24D] selection:text-[#0E0E0E] flex flex-col">
+            <Navigation />
+            <ScrollToTop />
+            <main className="flex-grow">
+              <Router />
+            </main>
+            <Footer />
+          </div>
+          <CartDrawer />
+          <Toaster />
+        </TooltipProvider>
+      </CartProvider>
     </QueryClientProvider>
   );
 }

@@ -4,6 +4,8 @@ import { AnimatedBackground } from "@/components/AnimatedBackground";
 import { FancyButton } from "@/components/FancyButton";
 import { useState } from "react";
 import { CheckoutModal, CheckoutProduct } from "@/components/CheckoutModal";
+import { useCart } from "@/context/CartContext";
+import { useToast } from "@/hooks/use-toast";
 
 import hoodieCreamFront from "@assets/99AB4F80-7D0A-4CCE-9ECE-4C271D6C4BEA_1767910525812.png";
 import hoodieCreamBack from "@assets/A6A4BBBD-7831-425C-9B07-F8A21F66F5FC_1767910525813.png";
@@ -43,12 +45,29 @@ export default function Shop() {
     product: { productId: "", name: "", price: 0, type: "digital" },
   });
 
+  const { addItem, openCart } = useCart();
+  const { toast } = useToast();
+
   const openCheckout = (product: CheckoutProduct) => {
     setCheckout({ open: true, product });
   };
 
   const closeCheckout = () => {
     setCheckout((prev) => ({ ...prev, open: false }));
+  };
+
+  const handleAddToCart = (product: typeof products[0]) => {
+    addItem({
+      productId: product.productId,
+      name: product.name,
+      price: product.price,
+      type: "physical",
+    });
+    toast({
+      title: "Added to cart",
+      description: `${product.name} has been added to your cart.`,
+    });
+    openCart();
   };
 
   return (
@@ -164,7 +183,7 @@ export default function Shop() {
 
                 <FancyButton
                   variant="primary"
-                  onClick={() => openCheckout({ productId: product.productId, name: product.name, price: product.price, type: "physical" })}
+                  onClick={() => handleAddToCart(product)}
                   className="w-full"
                   data-testid={`button-buy-${product.id}`}
                 >
