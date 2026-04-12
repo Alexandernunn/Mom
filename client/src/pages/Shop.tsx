@@ -108,7 +108,7 @@ export default function Shop() {
             <div className="inline-block bg-[#C9A24D] text-[#0E0E0E] text-xs font-bold px-4 py-2 uppercase tracking-widest mb-5 md:mb-6">
               Digital Product
             </div>
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl mb-3 md:mb-4">The Epix Era Transform</h2>
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl mb-3 md:mb-4">The Epix Era Reset</h2>
             <p className="text-[#C9A24D] text-xl md:text-2xl font-light mb-5 md:mb-6">$97.00</p>
             <p className="text-[#F6F1EB]/70 mb-6 md:mb-8 leading-relaxed text-sm md:text-base">
               A comprehensive digital guide and workbook designed to help you deconstruct your current obligations and reconstruct a life of purpose, luxury, and alignment.
@@ -204,7 +204,6 @@ export default function Shop() {
           ))}
         </div>
       </div>
-
       <CheckoutModal
         open={checkout.open}
         onClose={closeCheckout}
