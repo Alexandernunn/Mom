@@ -35,15 +35,16 @@ const luxuryBeachExperiences = [
     emoji: "🌿",
     title: "We Are One Family Picnic Experience",
     description: "A beautifully curated setup for meaningful family moments. Relax, connect, and create lasting memories in a fun yet elevated oceanfront experience.",
-    price: "$150",
-    priceNote: "2 guests",
-    extraPriceNote: "Each additional guest $30",
+    price: "$220",
+    priceNote: "6 people",
+    extraPriceNote: null,
     buttonText: "Book We Are One",
     image: familyPicnic,
     calLink: "https://cal.com/theepixera",
     inclusions: [
       { heading: "Prime Beach Location", detail: "A carefully selected oceanfront setting with stunning views and golden-hour glow" },
       { heading: "Curated Table Styling", detail: "Elegant place settings, glassware, linens, and design details inspired by luxury editorials" },
+      { heading: "Epix Era Hat", detail: "Each guest receives a signature Epix Era hat — included in every package" },
       { heading: "Stress-Free Experience", detail: "Full setup and breakdown handled for you — so you can stay present and enjoy" }
     ],
     tagline: "This isn't just a picnic… it's an experience."
@@ -51,10 +52,10 @@ const luxuryBeachExperiences = [
 ];
 
 const addOns = [
-  { emoji: "🧀", label: "Charcuterie Board", price: "$35–$75" },
-  { emoji: "🥂", label: "Champagne Setup", price: "$25–$60" },
-  { emoji: "📸", label: "Photography Session", price: "$75–$150" },
-  { emoji: "✨", label: "Custom Theme Styling", price: "$50+" }
+  { emoji: "🧀", label: "Charcuterie Board", price: "$35–$75", calLink: "https://cal.com/theepixera" },
+  { emoji: "🥂", label: "Champagne Setup", price: "$25–$60", calLink: "https://cal.com/theepixera" },
+  { emoji: "📸", label: "Photography Session", price: "$75–$150", calLink: "https://cal.com/theepixera" },
+  { emoji: "✨", label: "Custom Theme Styling", price: "$50+", calLink: "https://cal.com/theepixera" }
 ];
 
 export default function Experiences() {
@@ -171,6 +172,15 @@ export default function Experiences() {
                 <span className="text-xl">{item.emoji}</span>
                 <span className="text-[#F6F1EB]/80 text-sm font-medium leading-snug">{item.label}</span>
                 <span className="text-[#C9A24D] text-sm font-serif">{item.price}</span>
+                <a href={item.calLink} target="_blank" rel="noopener noreferrer" className="mt-1">
+                  <Button
+                    variant="outline"
+                    className="border-[#C9A24D]/40 text-[#C9A24D] hover:bg-[#C9A24D] hover:text-[#0E0E0E] rounded-none w-full py-2 text-xs"
+                    data-testid={`button-addon-${k}`}
+                  >
+                    Add À La Carte
+                  </Button>
+                </a>
               </div>
             ))}
           </div>
