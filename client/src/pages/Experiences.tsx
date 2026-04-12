@@ -16,7 +16,14 @@ const luxuryBeachExperiences = [
     extraPriceNote: null,
     buttonText: "Let's Have Fun",
     image: beachPicnic,
-    calLink: "https://cal.com/theepixera/girlz-just-want-to-have-fun"
+    calLink: "https://cal.com/theepixera/girlz-just-want-to-have-fun",
+    inclusions: [
+      { heading: "Prime Beach Location", detail: "A carefully selected oceanfront setting with stunning views and golden-hour glow" },
+      { heading: "Curated Table Styling", detail: "Luxe tablescapes, layered textures, florals, and design details tailored to your color vibe" },
+      { heading: "Epix Era Hat", detail: "Each guest receives a signature Epix Era hat — included in every package" },
+      { heading: "Stress-Free Experience", detail: "Full setup and breakdown handled for you — so you can stay present and enjoy" }
+    ],
+    tagline: "Show up and glow — we handle everything else."
   },
   {
     id: 2,
@@ -28,7 +35,14 @@ const luxuryBeachExperiences = [
     extraPriceNote: "$30 each additional guest",
     buttonText: "Book Lover's Lane",
     image: loversLane,
-    calLink: "https://cal.com/theepixera/lover-s-lane"
+    calLink: "https://cal.com/theepixera/lover-s-lane",
+    inclusions: [
+      { heading: "Prime Beach Location", detail: "A carefully selected oceanfront setting with stunning views and golden-hour glow" },
+      { heading: "Romantic Table Styling", detail: "Soft candlelight, intimate place settings, and intentional design details for two" },
+      { heading: "Epix Era Hat", detail: "Each guest receives a signature Epix Era hat — included in every package" },
+      { heading: "Stress-Free Experience", detail: "Full setup and breakdown handled for you — so you can stay fully present in the moment" }
+    ],
+    tagline: "Every detail curated. Every moment yours."
   },
   {
     id: 3,
