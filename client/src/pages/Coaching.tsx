@@ -68,11 +68,11 @@ const coachingOffers = [
 
 export default function Coaching() {
   return (
-    <div className="min-h-screen bg-[#0E0E0E] pb-24 relative">
+    <div className="min-h-screen bg-[#0E0E0E] pb-16 md:pb-24 relative">
       <ExperiencesBackground />
 
       {/* Hero */}
-      <section className="relative h-[58vh] overflow-hidden">
+      <section className="relative h-[40vh] md:h-[58vh] overflow-hidden">
         <div className="absolute inset-0 z-0">
           <iframe
             src="https://p.superdesign.dev/draft/34f048ec-7743-4724-a5d3-dd44b6b01058"
@@ -85,23 +85,23 @@ export default function Coaching() {
         </div>
       </section>
 
-      <div className="container mx-auto px-6 relative z-10 pt-32">
+      <div className="container mx-auto px-4 md:px-6 relative z-10 pt-10 md:pt-20">
         {/* Page heading */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
-          className="max-w-4xl mb-20"
+          className="max-w-4xl mb-10 md:mb-16"
         >
-          <span className="block text-[#C9A24D] uppercase tracking-[0.3em] text-sm mb-4">Coaching Suite</span>
-          <h1 className="font-serif text-5xl md:text-7xl mb-6">Curated Sessions</h1>
-          <p className="text-xl text-[#F6F1EB]/60 font-light max-w-2xl">
+          <span className="block text-[#C9A24D] uppercase tracking-[0.3em] text-xs md:text-sm mb-3 md:mb-4">Coaching Suite</span>
+          <h1 className="font-serif text-3xl sm:text-4xl md:text-7xl mb-4 md:mb-6">Curated Sessions</h1>
+          <p className="text-base md:text-xl text-[#F6F1EB]/60 font-light max-w-2xl">
             Each call meets a different season of your journey. Start with clarity, go deeper with reinvention, or step into a freedom-based plan for life abroad.
           </p>
         </motion.div>
 
         {/* Coaching Offer Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-10 md:mb-16">
           {coachingOffers.map((offer, i) => (
             <motion.article
               key={offer.id}
@@ -109,20 +109,20 @@ export default function Coaching() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.1, duration: 0.7 }}
               viewport={{ once: true }}
-              className="border border-[#C9A24D]/20 bg-white/[0.025] p-8 flex flex-col"
+              className="border border-[#C9A24D]/20 bg-white/[0.025] p-5 md:p-8 flex flex-col"
               data-testid={`card-coaching-${offer.id}`}
             >
-              <span className="text-[#C9A24D] uppercase tracking-[0.2em] text-xs mb-4 block">{offer.label}</span>
-              <div className="flex items-start justify-between gap-4 mb-4">
-                <h3 className="font-serif text-2xl md:text-3xl text-[#F6F1EB]">{offer.title}</h3>
+              <span className="text-[#C9A24D] uppercase tracking-[0.2em] text-xs mb-3 md:mb-4 block">{offer.label}</span>
+              <div className="flex items-start justify-between gap-4 mb-3 md:mb-4">
+                <h3 className="font-serif text-xl md:text-3xl text-[#F6F1EB]">{offer.title}</h3>
                 <div className="text-right shrink-0">
-                  <span className="block text-[#C9A24D] font-medium text-lg">{offer.price}</span>
-                  <span className="block text-[#F6F1EB]/45 text-sm">{offer.duration}</span>
+                  <span className="block text-[#C9A24D] font-medium text-base md:text-lg">{offer.price}</span>
+                  <span className="block text-[#F6F1EB]/45 text-xs md:text-sm">{offer.duration}</span>
                 </div>
               </div>
-              <div className="w-12 h-px bg-[#C9A24D]/30 mb-4" />
-              <p className="text-[#F6F1EB]/60 font-light leading-relaxed mb-6 text-sm">{offer.description}</p>
-              <ul className="space-y-3 mb-8 flex-1">
+              <div className="w-12 h-px bg-[#C9A24D]/30 mb-3 md:mb-4" />
+              <p className="text-[#F6F1EB]/60 font-light leading-relaxed mb-5 md:mb-6 text-sm">{offer.description}</p>
+              <ul className="space-y-2 md:space-y-3 mb-6 md:mb-8 flex-1">
                 {offer.bullets.map((b, j) => (
                   <li key={j} className="flex items-start gap-3">
                     <div className="w-4 h-4 rounded-full bg-[#C9A24D]/10 flex items-center justify-center shrink-0 mt-0.5">
@@ -146,7 +146,7 @@ export default function Coaching() {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          className="text-[#F6F1EB]/40 text-sm font-light text-center"
+          className="text-[#F6F1EB]/40 text-sm font-light text-center pb-4"
         >
           Not sure where to begin? Start with the Meet &amp; Greet and get personalized guidance on your best next step.
         </motion.p>

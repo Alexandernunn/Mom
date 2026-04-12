@@ -39,7 +39,7 @@ const products = [
 ];
 
 export default function Shop() {
-  const [hoveredProduct, setHoveredProduct] = useState<number | null>(null);
+  const [activeProduct, setActiveProduct] = useState<number | null>(null);
   const [checkout, setCheckout] = useState<{ open: boolean; product: CheckoutProduct }>({
     open: false,
     product: { productId: "", name: "", price: 0, type: "digital" },
@@ -71,44 +71,45 @@ export default function Shop() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0E0E0E] pt-32 pb-20 relative">
+    <div className="min-h-screen bg-[#0E0E0E] pt-24 md:pt-32 pb-12 md:pb-20 relative">
       <AnimatedBackground />
-      <div className="container max-w-7xl mx-auto px-6 relative z-10">
+      <div className="container max-w-7xl mx-auto px-4 md:px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-16"
+          className="text-center mb-10 md:mb-16"
         >
-          <span className="text-[#C9A24D] uppercase tracking-widest text-sm mb-4 block">The Collection</span>
-          <h1 className="font-serif text-5xl md:text-6xl mb-4">Epix Era Essentials</h1>
-          <p className="text-[#F6F1EB]/60 max-w-xl mx-auto">Curated pieces for women who design their lives with intention.</p>
+          <span className="text-[#C9A24D] uppercase tracking-widest text-xs md:text-sm mb-3 md:mb-4 block">The Collection</span>
+          <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl mb-3 md:mb-4">Epix Era Essentials</h1>
+          <p className="text-[#F6F1EB]/60 max-w-xl mx-auto text-sm md:text-base">Curated pieces for women who design their lives with intention.</p>
         </motion.div>
 
+        {/* Digital product */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="bg-[#050505] border border-white/5 p-12 mb-24"
+          className="bg-[#050505] border border-white/5 p-6 sm:p-8 md:p-12 mb-12 md:mb-24"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-center">
             <div>
-              <div className="inline-block bg-[#C9A24D] text-[#0E0E0E] text-xs font-bold px-4 py-2 uppercase tracking-widest mb-6">
+              <div className="inline-block bg-[#C9A24D] text-[#0E0E0E] text-xs font-bold px-4 py-2 uppercase tracking-widest mb-5 md:mb-6">
                 Digital Product
               </div>
-              <h2 className="font-serif text-4xl mb-4">The Epix Era Transform</h2>
-              <p className="text-[#C9A24D] text-2xl font-light mb-6">$97.00</p>
-              <p className="text-[#F6F1EB]/70 mb-8 leading-relaxed">
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl mb-3 md:mb-4">The Epix Era Transform</h2>
+              <p className="text-[#C9A24D] text-xl md:text-2xl font-light mb-5 md:mb-6">$97.00</p>
+              <p className="text-[#F6F1EB]/70 mb-6 md:mb-8 leading-relaxed text-sm md:text-base">
                 A comprehensive digital guide and workbook designed to help you deconstruct your current obligations and reconstruct a life of purpose, luxury, and alignment.
               </p>
-              <ul className="space-y-3 mb-8">
+              <ul className="space-y-2 md:space-y-3 mb-6 md:mb-8">
                 {[
                   "30-Day Digital Workbook",
                   "Audio Guidance Modules",
                   "The 'Saying No' Template Library",
                   "Vision Casting Framework"
                 ].map((item, i) => (
-                  <li key={i} className="flex items-center gap-3 text-[#F6F1EB]/80">
-                    <Check className="w-4 h-4 text-[#C9A24D]" /> {item}
+                  <li key={i} className="flex items-center gap-3 text-[#F6F1EB]/80 text-sm md:text-base">
+                    <Check className="w-4 h-4 text-[#C9A24D] shrink-0" /> {item}
                   </li>
                 ))}
               </ul>
@@ -123,7 +124,7 @@ export default function Shop() {
             </div>
 
             <div className="flex justify-center lg:justify-end">
-              <div className="w-full max-w-md overflow-hidden border border-white/10 bg-white/5">
+              <div className="w-full max-w-sm md:max-w-md overflow-hidden border border-white/10 bg-white/5">
                 <img
                   src={cardImage}
                   alt="Epix Era card artwork"
@@ -134,7 +135,8 @@ export default function Shop() {
           </div>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        {/* Hoodie products */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-12">
           {products.map((product, index) => (
             <motion.div
               key={product.id}
@@ -145,38 +147,41 @@ export default function Shop() {
             >
               <div
                 className="relative aspect-square overflow-hidden cursor-pointer"
-                onMouseEnter={() => setHoveredProduct(product.id)}
-                onMouseLeave={() => setHoveredProduct(null)}
+                onMouseEnter={() => setActiveProduct(product.id)}
+                onMouseLeave={() => setActiveProduct(null)}
+                onClick={() => setActiveProduct(activeProduct === product.id ? null : product.id)}
               >
                 <motion.img
                   src={product.frontImage}
                   alt={`${product.name} Front`}
                   className="absolute inset-0 w-full h-full object-cover"
-                  animate={{ opacity: hoveredProduct === product.id ? 0 : 1 }}
+                  animate={{ opacity: activeProduct === product.id ? 0 : 1 }}
                   transition={{ duration: 0.5 }}
                 />
                 <motion.img
                   src={product.backImage}
                   alt={`${product.name} Back`}
                   className="absolute inset-0 w-full h-full object-cover"
-                  animate={{ opacity: hoveredProduct === product.id ? 1 : 0 }}
+                  animate={{ opacity: activeProduct === product.id ? 1 : 0 }}
                   transition={{ duration: 0.5 }}
                 />
-                <div className="absolute bottom-4 left-4 text-xs text-[#F6F1EB]/40 uppercase tracking-widest">
-                  Hover to see back
+                <div className="absolute bottom-3 left-3 text-xs text-[#F6F1EB]/40 uppercase tracking-widest">
+                  <span className="hidden md:inline">Hover</span>
+                  <span className="md:hidden">Tap</span>
+                  {" "}to see back
                 </div>
               </div>
 
-              <div className="p-8">
-                <span className="text-[#C9A24D] text-sm uppercase tracking-widest">{product.subtitle}</span>
-                <h3 className="font-serif text-2xl mt-2 mb-2">{product.name}</h3>
-                <p className="text-[#C9A24D] text-xl font-light mb-4">${product.price}.00</p>
-                <p className="text-[#F6F1EB]/60 text-sm leading-relaxed mb-6">{product.description}</p>
+              <div className="p-5 md:p-8">
+                <span className="text-[#C9A24D] text-xs md:text-sm uppercase tracking-widest">{product.subtitle}</span>
+                <h3 className="font-serif text-xl md:text-2xl mt-2 mb-2">{product.name}</h3>
+                <p className="text-[#C9A24D] text-lg md:text-xl font-light mb-3 md:mb-4">${product.price}.00</p>
+                <p className="text-[#F6F1EB]/60 text-sm leading-relaxed mb-5 md:mb-6">{product.description}</p>
 
-                <ul className="space-y-2 mb-8">
+                <ul className="space-y-2 mb-6 md:mb-8">
                   {product.features.map((feature, i) => (
                     <li key={i} className="flex items-center gap-3 text-[#F6F1EB]/70 text-sm">
-                      <Check className="w-3 h-3 text-[#C9A24D]" /> {feature}
+                      <Check className="w-3 h-3 text-[#C9A24D] shrink-0" /> {feature}
                     </li>
                   ))}
                 </ul>

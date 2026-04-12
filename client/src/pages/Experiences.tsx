@@ -37,7 +37,7 @@ const luxuryBeachExperiences = [
     description: "A beautifully curated setup for meaningful family moments. Relax, connect, and create lasting memories in a fun yet elevated oceanfront experience.",
     price: "$150",
     priceNote: "2 guests",
-    extraPriceNote: "Each additional guests $30",
+    extraPriceNote: "Each additional guest $30",
     buttonText: "Book We Are One",
     image: familyPicnic,
     calLink: "https://cal.com/theepixera",
@@ -51,18 +51,18 @@ const luxuryBeachExperiences = [
 ];
 
 const addOns = [
-  { label: "Charcuterie Board", price: "$35–$75" },
-  { label: "Champagne Setup", price: "$25–$60" },
-  { label: "Photography Session", price: "$75–$150" },
-  { label: "Custom Theme Styling", price: "$50+" }
+  { emoji: "🧀", label: "Charcuterie Board", price: "$35–$75" },
+  { emoji: "🥂", label: "Champagne Setup", price: "$25–$60" },
+  { emoji: "📸", label: "Photography Session", price: "$75–$150" },
+  { emoji: "✨", label: "Custom Theme Styling", price: "$50+" }
 ];
 
 export default function Experiences() {
   return (
-    <div className="min-h-screen bg-[#0E0E0E] pb-20 relative">
+    <div className="min-h-screen bg-[#0E0E0E] pb-16 md:pb-20 relative">
       <ExperiencesBackground />
 
-      <section className="relative h-[58vh] overflow-hidden">
+      <section className="relative h-[40vh] md:h-[58vh] overflow-hidden">
         <div className="absolute inset-0 z-0">
           <iframe
             src="https://p.superdesign.dev/draft/34f048ec-7743-4724-a5d3-dd44b6b01058"
@@ -75,17 +75,18 @@ export default function Experiences() {
         </div>
       </section>
 
-      <div className="container mx-auto px-6 relative z-10 pt-20">
-        {/* Luxury Beach Experiences */}
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="max-w-4xl mb-16">
-          <span className="block text-[#C9A24D] uppercase tracking-[0.3em] text-sm mb-4">Lifestyle Experiences</span>
-          <h2 className="font-serif text-4xl md:text-6xl mb-6">Luxury Beach Experiences</h2>
-          <p className="text-xl text-[#F6F1EB]/60 font-light max-w-2xl">
+      <div className="container mx-auto px-4 md:px-6 relative z-10 pt-10 md:pt-20">
+        {/* Section heading */}
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="max-w-4xl mb-10 md:mb-16">
+          <span className="block text-[#C9A24D] uppercase tracking-[0.3em] text-xs md:text-sm mb-3 md:mb-4">Lifestyle Experiences</span>
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl mb-4 md:mb-6">Luxury Beach Experiences</h2>
+          <p className="text-base md:text-xl text-[#F6F1EB]/60 font-light max-w-2xl">
             We handle every detail so you can simply arrive, relax, and step into your moment.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        {/* Experience Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mb-6 md:mb-8">
           {luxuryBeachExperiences.map((exp, i) => (
             <motion.div
               key={exp.id}
@@ -101,24 +102,24 @@ export default function Experiences() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0E0E0E]/60 via-transparent to-transparent" />
               </div>
 
-              <div className="p-6 flex flex-col flex-1">
-                <span className="text-2xl mb-3">{exp.emoji}</span>
-                <h3 className="font-serif text-xl text-[#F6F1EB] mb-3">{exp.title}</h3>
+              <div className="p-5 md:p-6 flex flex-col flex-1">
+                <span className="text-xl md:text-2xl mb-2 md:mb-3">{exp.emoji}</span>
+                <h3 className="font-serif text-lg md:text-xl text-[#F6F1EB] mb-2 md:mb-3">{exp.title}</h3>
                 <div className="w-10 h-px bg-[#C9A24D]/30 mb-3" />
-                <p className="text-[#F6F1EB]/60 font-light text-sm leading-relaxed mb-5">{exp.description}</p>
+                <p className="text-[#F6F1EB]/60 font-light text-sm leading-relaxed mb-4 md:mb-5">{exp.description}</p>
 
                 {exp.price && (
-                  <div className="mb-5">
-                    <span className="text-[#C9A24D] font-serif text-xl font-medium">{exp.price}</span>
+                  <div className="mb-4 md:mb-5">
+                    <span className="text-[#C9A24D] font-serif text-lg md:text-xl font-medium">{exp.price}</span>
                     {exp.priceNote && <span className="text-[#F6F1EB]/50 text-xs ml-2">({exp.priceNote})</span>}
                     {exp.extraPriceNote && <p className="text-[#F6F1EB]/40 text-xs mt-1">{exp.extraPriceNote}</p>}
                   </div>
                 )}
 
                 {'inclusions' in exp && exp.inclusions && (
-                  <div className="mb-5">
-                    <p className="text-[#F6F1EB]/80 text-xs uppercase tracking-widest mb-3">🌊 What's Included</p>
-                    <ul className="space-y-3">
+                  <div className="mb-4 md:mb-5">
+                    <p className="text-[#F6F1EB]/80 text-xs uppercase tracking-widest mb-2 md:mb-3">🌊 What's Included</p>
+                    <ul className="space-y-2 md:space-y-3">
                       {exp.inclusions.map((item, k) => (
                         <li key={k}>
                           <p className="text-[#F6F1EB]/80 text-xs font-medium mb-0.5">• {item.heading}</p>
@@ -129,7 +130,7 @@ export default function Experiences() {
                   </div>
                 )}
 
-                {'tagline' in exp && exp.tagline && <p className="text-[#C9A24D]/70 text-xs italic mb-5">✨ {exp.tagline}</p>}
+                {'tagline' in exp && exp.tagline && <p className="text-[#C9A24D]/70 text-xs italic mb-4 md:mb-5">✨ {exp.tagline}</p>}
 
                 <div className="mt-auto">
                   <a href={exp.calLink} target="_blank" rel="noopener noreferrer" className="block">
@@ -147,27 +148,28 @@ export default function Experiences() {
           ))}
         </div>
 
-        {/* Enhance Any Experience — standalone add-ons card */}
+        {/* Enhance Any Experience — add-ons card */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
           viewport={{ once: true }}
-          className="border border-[#C9A24D]/20 bg-white/[0.025] p-8 mb-32"
+          className="border border-[#C9A24D]/20 bg-white/[0.025] p-5 md:p-8 mb-16 md:mb-24"
           data-testid="card-addons"
         >
           <div className="flex items-center gap-3 mb-2">
-            <span className="text-2xl">🥂</span>
-            <h3 className="font-serif text-2xl text-[#F6F1EB]">Enhance Any Experience</h3>
+            <span className="text-xl md:text-2xl">🥂</span>
+            <h3 className="font-serif text-xl md:text-2xl text-[#F6F1EB]">Enhance Any Experience</h3>
           </div>
-          <div className="w-12 h-px bg-[#C9A24D]/30 mb-4" />
-          <p className="text-[#F6F1EB]/55 font-light text-sm leading-relaxed mb-6">
+          <div className="w-12 h-px bg-[#C9A24D]/30 mb-3 md:mb-4" />
+          <p className="text-[#F6F1EB]/55 font-light text-sm leading-relaxed mb-5 md:mb-6">
             Customize your moment with premium add-ons available for any beach experience.
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
             {addOns.map((item, k) => (
-              <div key={k} className="border border-[#C9A24D]/15 bg-white/[0.02] p-4 flex flex-col gap-1" data-testid={`addon-item-${k}`}>
-                <span className="text-[#F6F1EB]/80 text-sm font-medium">{item.label}</span>
+              <div key={k} className="border border-[#C9A24D]/15 bg-white/[0.02] p-4 flex flex-col gap-2" data-testid={`addon-item-${k}`}>
+                <span className="text-xl">{item.emoji}</span>
+                <span className="text-[#F6F1EB]/80 text-sm font-medium leading-snug">{item.label}</span>
                 <span className="text-[#C9A24D] text-sm font-serif">{item.price}</span>
               </div>
             ))}
