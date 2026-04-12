@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
-import { ApplicationDialog } from "@/components/ApplicationDialog";
 import { FancyButton } from "@/components/FancyButton";
 import { ExperiencesBackground } from "@/components/ExperiencesBackground";
 
@@ -17,7 +16,8 @@ const coachingOffers = [
       "Clarity on what may be keeping you stuck or hesitant",
       "Insight into whether The Epix Era path fits your current season",
       "Personalized guidance on what to book next"
-    ]
+    ],
+    calLink: "https://cal.com/theepixera/15min"
   },
   {
     id: 2,
@@ -31,7 +31,8 @@ const coachingOffers = [
       "Guidance on the beliefs, habits, and patterns that need to shift",
       "Support identifying what should be added for a smoother transition",
       "Confidence-building clarity around your next chapter"
-    ]
+    ],
+    calLink: "https://cal.com/theepixera/mindset-shift"
   },
   {
     id: 3,
@@ -45,7 +46,8 @@ const coachingOffers = [
       "Support identifying what needs to be released, rebuilt, and reimagined",
       "Guidance around alignment, confidence, and lifestyle elevation",
       "Strategic next steps tailored to your goals and vision"
-    ]
+    ],
+    calLink: "https://cal.com/theepixera/60min"
   },
   {
     id: 4,
@@ -59,7 +61,8 @@ const coachingOffers = [
       "Guidance around realistic expectations and preparation",
       "Support on first steps, planning priorities, and freedom mindset",
       "A practical starting point so the vision feels real, not overwhelming"
-    ]
+    ],
+    calLink: "https://cal.com/theepixera/moving-abroad"
   }
 ];
 
@@ -129,14 +132,11 @@ export default function Coaching() {
                   </li>
                 ))}
               </ul>
-              <ApplicationDialog
-                defaultInterest={offer.title}
-                trigger={
-                  <FancyButton variant="gold" data-testid={`button-book-coaching-${offer.id}`} className="w-full">
-                    Book {offer.title}
-                  </FancyButton>
-                }
-              />
+              <a href={offer.calLink} target="_blank" rel="noopener noreferrer" className="block">
+                <FancyButton variant="gold" data-testid={`button-book-coaching-${offer.id}`} className="w-full">
+                  Book {offer.title}
+                </FancyButton>
+              </a>
             </motion.article>
           ))}
         </div>

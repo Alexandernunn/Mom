@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { Check } from "lucide-react";
-import { ApplicationDialog } from "@/components/ApplicationDialog";
 import { AnimatedBackground } from "@/components/AnimatedBackground";
 import { FancyButton } from "@/components/FancyButton";
 import heroVideo from "@assets/copy_9842C125-5E3F-49D7-98FA-5F4DE81C03D1_1775890812122.MOV";
@@ -251,13 +250,11 @@ export default function Home() {
               This is the moment you stop waiting for perfect timing and start choosing yourself with intention. Your next era begins when you decide it does.
             </p>
             <div className="flex flex-col sm:flex-row gap-5 justify-center">
-              <ApplicationDialog
-                trigger={
-                  <FancyButton variant="gold" showArrow data-testid="button-cta-begin">
-                    Begin Your Transform
-                  </FancyButton>
-                }
-              />
+              <a href="https://cal.com/theepixera/15min" target="_blank" rel="noopener noreferrer">
+                <FancyButton variant="gold" showArrow data-testid="button-cta-begin">
+                  Begin Your Transform
+                </FancyButton>
+              </a>
               <Link href="/experiences">
                 <FancyButton variant="outline" data-testid="button-cta-explore">
                   Explore the Coaching Suite
