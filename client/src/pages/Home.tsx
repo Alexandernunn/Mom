@@ -11,7 +11,6 @@ export default function Home() {
     <div className="min-h-screen bg-[#0E0E0E] relative">
       <AnimatedBackground />
 
-      {/* Hero Section */}
       <section className="relative min-h-screen h-[100dvh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <iframe
@@ -21,8 +20,6 @@ export default function Home() {
             allow="autoplay"
             title="Hero Background"
           />
-
-          {/* Mobile overlay layout (hidden on lg+) */}
           <div className="absolute inset-0 z-[5] opacity-55 lg:hidden">
             <div className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: "14%" }}>
               <video src={sideVideo} autoPlay loop muted playsInline className="w-full h-full object-cover" />
@@ -34,8 +31,6 @@ export default function Home() {
               <video src={sideVideo} autoPlay loop muted playsInline className="w-full h-full object-cover" />
             </div>
           </div>
-
-          {/* Desktop grid layout (hidden below lg) */}
           <div className="absolute inset-0 z-[5] opacity-55 hidden lg:grid" style={{ gridTemplateColumns: "1fr 1.8fr 1fr", minWidth: 0 }}>
             <div className="min-w-0 overflow-hidden">
               <video src={sideVideo} autoPlay loop muted playsInline className="w-full h-full object-cover" />
@@ -51,11 +46,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Intro Strip — Transform / Travel / Thrive */}
       <section className="bg-[#0E0E0E] border-y border-[#C9A24D]/15">
         <div className="container max-w-5xl mx-auto px-4 md:px-6">
           <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#C9A24D]/15">
-            [
+            {[
               { word: "Transform", desc: "For women ready to reinvent" },
               { word: "Travel", desc: "For women craving freedom and expansion" },
               { word: "Thrive", desc: "For women choosing their next era on purpose" }
@@ -71,12 +65,11 @@ export default function Home() {
                 <span className="block font-serif text-3xl md:text-4xl text-[#C9A24D] mb-2">{word}</span>
                 <span className="text-[#F6F1EB]/55 text-sm tracking-wide">{desc}</span>
               </motion.div>
-            ))
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Epix Era Transform — framework */}
       <section className="py-16 md:py-32 bg-[#0E0E0E]">
         <div className="container max-w-5xl mx-auto px-4 md:px-6">
           <motion.div
@@ -88,12 +81,11 @@ export default function Home() {
             <span className="block text-[#C9A24D] uppercase tracking-[0.3em] text-xs md:text-sm mb-3 md:mb-4">Epix Era Reset</span>
             <h2 className="font-serif text-3xl md:text-5xl mb-3 md:mb-4">Your reset is not random.<br /><span className="italic text-[#F6F1EB]/70">It is intentional rebuilding.</span></h2>
             <p className="text-[#F6F1EB]/55 max-w-xl leading-relaxed text-sm md:text-base">
-              The Epix Era Transform is for women who are ready to release what no longer fits, shift their internal world, and create a more powerful external life.
+              The Epix Era Reset is for women who are ready to release what no longer fits, shift their internal world, and create a more powerful external life.
             </p>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
-            {/* What it helps you do */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -103,30 +95,24 @@ export default function Home() {
             >
               <h3 className="font-serif text-xl md:text-2xl mb-5 md:mb-6">What a Reset helps you do</h3>
               <ul className="space-y-3 md:space-y-4">
-                [{
-                  item: "Clarity on your next chapter"
-                }, {
-                  item: "Shedding obligation & guilt"
-                }, {
-                  item: "Designing a life of luxury & ease"
-                }, {
-                  item: "Curated personal brand alignment"
-                }, {
-                  item: "Exclusive network access"
-                }, {
-                  item: "Your legacy defined"
-                }].map((item, i) => (
+                {[
+                  "Clarity on your next chapter",
+                  "Shedding obligation & guilt",
+                  "Designing a life of luxury & ease",
+                  "Curated personal brand alignment",
+                  "Exclusive network access",
+                  "Your legacy defined"
+                ].map((item, i) => (
                   <li key={i} className="flex items-start gap-3">
                     <div className="w-5 h-5 rounded-full bg-[#C9A24D]/10 flex items-center justify-center shrink-0 mt-0.5">
                       <Check className="w-3 h-3 text-[#C9A24D]" />
                     </div>
-                    <span className="text-[#F6F1EB]/75 font-light text-sm md:text-base">{item.item}</span>
+                    <span className="text-[#F6F1EB]/75 font-light text-sm md:text-base">{item}</span>
                   </li>
                 ))}
               </ul>
             </motion.div>
 
-            {/* Framework steps */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -135,13 +121,11 @@ export default function Home() {
               className="flex flex-col gap-4"
             >
               <h3 className="font-serif text-xl md:text-2xl mb-2">The Epix Era Framework</h3>
-              [{
-                num: "01", label: "Release", desc: "Let go of what is draining you, delaying you, or shrinking your next chapter."
-              }, {
-                num: "02", label: "Rebuild", desc: "Create a stronger internal foundation rooted in self-trust, vision, and intention."
-              }, {
-                num: "03", label: "Reinvent", desc: "Step into a lifestyle, identity, and future that reflects the woman you are becoming."
-              }].map(({ num, label, desc }, i) => (
+              {[
+                { num: "01", label: "Release", desc: "Let go of what is draining you, delaying you, or shrinking your next chapter." },
+                { num: "02", label: "Rebuild", desc: "Create a stronger internal foundation rooted in self-trust, vision, and intention." },
+                { num: "03", label: "Reinvent", desc: "Step into a lifestyle, identity, and future that reflects the woman you are becoming." }
+              ].map(({ num, label, desc }, i) => (
                 <motion.div
                   key={i}
                   initial={{ opacity: 0, x: 20 }}
@@ -169,7 +153,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* How It Works */}
       <section className="py-16 md:py-32 bg-[#050505]">
         <div className="container max-w-5xl mx-auto px-4 md:px-6">
           <motion.div
@@ -183,7 +166,7 @@ export default function Home() {
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
-            [
+            {[
               { num: "01.", title: "Book your session", desc: "Select the call that fits your season and lock in your spot." },
               { num: "02.", title: "Receive your details", desc: "You'll get your confirmation, session information, and any prep needed." },
               { num: "03.", title: "Show up ready", desc: "Come open, honest, and willing to move differently than before." }
@@ -200,12 +183,11 @@ export default function Home() {
                 <h3 className="font-serif text-lg md:text-xl text-[#F6F1EB] mb-2 md:mb-3">{title}</h3>
                 <p className="text-[#F6F1EB]/60 font-light leading-relaxed text-sm">{desc}</p>
               </motion.div>
-            ))
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Testimonials */}
       <section className="py-16 md:py-32 bg-[#0E0E0E] border-t border-white/5">
         <div className="container max-w-5xl mx-auto px-4 md:px-6">
           <motion.div
@@ -219,7 +201,7 @@ export default function Home() {
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
-            [
+            {[
               { name: "Sharese Chapman", quote: "I got more clarity in one session than I had in months. I left feeling lighter, stronger, and finally ready to move." },
               { name: "Jessica Marshall", quote: "This wasn't surface-level coaching. It helped me see the version of myself I had been avoiding, and now I finally have direction." },
               { name: "Amber Dixon", quote: "The moving abroad session made the dream feel real. I left with clarity, confidence, and a plan I could actually start." }
@@ -238,12 +220,11 @@ export default function Home() {
                   <span className="text-[#C9A24D] text-lg tracking-widest">★★★★★</span>
                 </div>
               </motion.div>
-            ))
+            ))}
           </div>
         </div>
       </section>
 
-      {/* CTA Banner */}
       <section className="bg-[#0E0E0E]">
         <div className="container max-w-3xl mx-auto px-4 md:px-6 py-16 md:py-28 text-center">
           <motion.div
