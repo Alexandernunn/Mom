@@ -128,6 +128,9 @@ export default function Shop() {
                 <img
                   src={cardImage}
                   alt="Epix Era card artwork"
+                  loading="eager"
+                  decoding="auto"
+                  fetchPriority="high"
                   className="w-full h-full object-contain"
                 />
               </div>
@@ -154,6 +157,8 @@ export default function Shop() {
                 <motion.img
                   src={product.frontImage}
                   alt={`${product.name} Front`}
+                  loading="lazy"
+                  decoding="async"
                   className="absolute inset-0 w-full h-full object-cover"
                   animate={{ opacity: activeProduct === product.id ? 0 : 1 }}
                   transition={{ duration: 0.5 }}
@@ -161,6 +166,8 @@ export default function Shop() {
                 <motion.img
                   src={product.backImage}
                   alt={`${product.name} Back`}
+                  loading="lazy"
+                  decoding="async"
                   className="absolute inset-0 w-full h-full object-cover"
                   animate={{ opacity: activeProduct === product.id ? 1 : 0 }}
                   transition={{ duration: 0.5 }}

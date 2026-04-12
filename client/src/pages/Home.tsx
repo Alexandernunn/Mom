@@ -1,12 +1,24 @@
+import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { Check } from "lucide-react";
 import { AnimatedBackground } from "@/components/AnimatedBackground";
 import { FancyButton } from "@/components/FancyButton";
-import heroVideo from "@assets/copy_9842C125-5E3F-49D7-98FA-5F4DE81C03D1_1775890812122.MOV";
-import sideVideo from "@assets/FullSizeRender_1775891196534.MOV";
+import heroVideo from "@assets/copy_9842C125-5E3F-49D7-98FA-5F4DE81C03D1_1775890812122.mp4";
+import sideVideo from "@assets/FullSizeRender_1775891196534.mp4";
 
 export default function Home() {
+  useEffect(() => {
+    const link = document.createElement("link");
+    link.rel = "preload";
+    link.as = "video";
+    link.href = heroVideo;
+    document.head.appendChild(link);
+    return () => {
+      document.head.removeChild(link);
+    };
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#0E0E0E] relative">
       <AnimatedBackground />
@@ -25,26 +37,26 @@ export default function Home() {
           {/* Mobile overlay layout (hidden on lg+) */}
           <div className="absolute inset-0 z-[5] opacity-55 lg:hidden">
             <div className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: "14%" }}>
-              <video src={sideVideo} autoPlay loop muted playsInline className="w-full h-full object-cover" />
+              <video src={sideVideo} autoPlay loop muted playsInline preload="none" className="w-full h-full object-cover" />
             </div>
             <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 overflow-hidden" style={{ width: "68%", zIndex: 2 }}>
-              <video src={heroVideo} autoPlay loop muted playsInline className="w-full h-full object-cover" style={{ objectPosition: "top" }} />
+              <video src={heroVideo} autoPlay loop muted playsInline preload="auto" className="w-full h-full object-cover" style={{ objectPosition: "top" }} />
             </div>
             <div className="absolute inset-y-0 right-0 overflow-hidden" style={{ width: "14%" }}>
-              <video src={sideVideo} autoPlay loop muted playsInline className="w-full h-full object-cover" />
+              <video src={sideVideo} autoPlay loop muted playsInline preload="none" className="w-full h-full object-cover" />
             </div>
           </div>
 
           {/* Desktop grid layout (hidden below lg) */}
           <div className="absolute inset-0 z-[5] opacity-55 hidden lg:grid" style={{ gridTemplateColumns: "1fr 1.8fr 1fr", minWidth: 0 }}>
             <div className="min-w-0 overflow-hidden">
-              <video src={sideVideo} autoPlay loop muted playsInline className="w-full h-full object-cover" />
+              <video src={sideVideo} autoPlay loop muted playsInline preload="none" className="w-full h-full object-cover" />
             </div>
             <div className="min-w-0 overflow-hidden">
-              <video src={heroVideo} autoPlay loop muted playsInline className="w-full h-full object-cover" style={{ objectPosition: "top" }} />
+              <video src={heroVideo} autoPlay loop muted playsInline preload="auto" className="w-full h-full object-cover" style={{ objectPosition: "top" }} />
             </div>
             <div className="min-w-0 overflow-hidden">
-              <video src={sideVideo} autoPlay loop muted playsInline className="w-full h-full object-cover" />
+              <video src={sideVideo} autoPlay loop muted playsInline preload="none" className="w-full h-full object-cover" />
             </div>
           </div>
           <div className="absolute inset-0 bg-gradient-to-b from-[#0E0E0E]/60 via-transparent to-[#0E0E0E] z-[1] pointer-events-none" />

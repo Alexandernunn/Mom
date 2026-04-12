@@ -98,7 +98,7 @@ export default function Experiences() {
               data-testid={`card-beach-${exp.id}`}
             >
               <div className="relative aspect-[4/3] overflow-hidden">
-                <img src={exp.image} alt={exp.title} className="w-full h-full object-cover transition-transform duration-700 hover:scale-105" />
+                <img src={exp.image} alt={exp.title} loading={i === 0 ? "eager" : "lazy"} decoding={i === 0 ? "auto" : "async"} fetchPriority={i === 0 ? "high" : undefined} className="w-full h-full object-cover transition-transform duration-700 hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0E0E0E]/60 via-transparent to-transparent" />
               </div>
 
