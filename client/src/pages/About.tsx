@@ -20,27 +20,7 @@ export default function About() {
       />
 
       {/* Header section with WebGL background */}
-      <section className="relative pt-40 pb-24 overflow-hidden">
-        <FaultyTerminalBackground
-          tint="#1a6b8a"
-          brightness={1.0}
-          gridMul={[1.0, 1.0]}
-          digitSize={14}
-          timeScale={0.8}
-          scanlineIntensity={0.55}
-          flickerAmount={0.025}
-          noiseAmp={0.35}
-          chromaticAberration={0.25}
-          dither={0.4}
-          mouseStrength={0.8}
-          curvature={0.06}
-          glitchAmount={0.12}
-          pageLoadAnimation={true}
-          pause={false}
-          mouseReact={true}
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0E0E0E]/70 via-transparent to-[#0E0E0E] pointer-events-none" />
-
+      <section className="relative pt-40 pb-24 overflow-hidden bg-[#1a6b8a]">
         <div className="container max-w-4xl mx-auto px-6 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
