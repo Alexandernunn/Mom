@@ -32,11 +32,10 @@ declare global {
   }
 }
 
-// VITE_PAYPAL_ENV=live → production SDK/API; anything else → sandbox
-const IS_LIVE = import.meta.env.VITE_PAYPAL_ENV === "live";
-const PAYPAL_SDK_URL = IS_LIVE
-  ? "https://www.paypal.com/web-sdk/v6/core"
-  : "https://www.sandbox.paypal.com/web-sdk/v6/core";
+// PayPal SDK v6 URL — determined by which Client ID is configured.
+// Live client IDs use www.paypal.com; sandbox IDs use www.sandbox.paypal.com.
+// Switch to the sandbox URL if testing with a sandbox client ID.
+const PAYPAL_SDK_URL = "https://www.paypal.com/web-sdk/v6/core";
 
 export interface CheckoutProduct {
   /** Must match a key in the server-side PRODUCT_CATALOG */

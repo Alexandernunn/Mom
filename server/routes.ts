@@ -11,11 +11,10 @@ const PRODUCT_CATALOG: Record<string, { price: number; description: string; type
   "obsidian-hoodie":     { price: 128.00, description: "The Obsidian Hoodie",     type: "physical" },
 };
 
-// PayPal environment: defaults to sandbox for safety; set PAYPAL_ENV=live for production
-const IS_LIVE = process.env.PAYPAL_ENV === "live";
-const PAYPAL_BASE = IS_LIVE
-  ? "https://api-m.paypal.com"
-  : "https://api-m.sandbox.paypal.com";
+// PayPal REST API base — determined by which Client ID is configured.
+// Live client IDs connect to api-m.paypal.com; sandbox IDs to api-m.sandbox.paypal.com.
+// Switch to the sandbox URL if testing with a sandbox client ID.
+const PAYPAL_BASE = "https://api-m.paypal.com";
 
 async function getPayPalAccessToken(): Promise<string> {
   const clientId = process.env.VITE_PAYPAL_CLIENT_ID;

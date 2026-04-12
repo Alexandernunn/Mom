@@ -40,7 +40,7 @@ export default function Shop() {
   const [hoveredProduct, setHoveredProduct] = useState<number | null>(null);
   const [checkout, setCheckout] = useState<{ open: boolean; product: CheckoutProduct }>({
     open: false,
-    product: { name: "", price: 0, type: "digital" },
+    product: { productId: "", name: "", price: 0, type: "digital" },
   });
 
   const openCheckout = (product: CheckoutProduct) => {
