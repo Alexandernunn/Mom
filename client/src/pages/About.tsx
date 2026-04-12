@@ -60,6 +60,8 @@ export default function About() {
               My work is dedicated to the woman who is ready to stop performing and start living. We don't just fix your schedule; we redesign your entire relationship with existence.
             </p>
 
+            <p className="font-serif text-lg text-[#F6F1EB]/80 italic">XoXo&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Nichole</p>
+
             <div className="pt-8 border-t border-white/10">
               <h3 className="font-serif text-2xl text-white mb-2">Join me in the arena.</h3>
               <p className="text-sm text-[#F6F1EB]/60">Founder, The Epix Era™</p>
