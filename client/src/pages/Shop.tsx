@@ -9,6 +9,7 @@ import hoodieCreamFront from "@assets/99AB4F80-7D0A-4CCE-9ECE-4C271D6C4BEA_17679
 import hoodieCreamBack from "@assets/A6A4BBBD-7831-425C-9B07-F8A21F66F5FC_1767910525813.png";
 import hoodieBlackFront from "@assets/394D7934-E712-4729-B1FA-B8C9C1D20EF6_1767910525813.png";
 import hoodieBlackBack from "@assets/F06A2444-8B37-4B30-A7F3-728D67CFE5DC_1767910525814.png";
+import cardImage from "@assets/IMG_9304_1775996464641.jpeg";
 
 const products = [
   {
@@ -59,71 +60,11 @@ export default function Shop() {
           <p className="text-[#F6F1EB]/60 max-w-xl mx-auto">Curated pieces for women who design their lives with intention.</p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-24">
-          {products.map((product, index) => (
-            <motion.div
-              key={product.id}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.2 }}
-              className="bg-[#050505] border border-white/5 overflow-hidden group"
-            >
-              <div 
-                className="relative aspect-square overflow-hidden cursor-pointer"
-                onMouseEnter={() => setHoveredProduct(product.id)}
-                onMouseLeave={() => setHoveredProduct(null)}
-              >
-                <motion.img
-                  src={product.frontImage}
-                  alt={`${product.name} Front`}
-                  className="absolute inset-0 w-full h-full object-cover"
-                  animate={{ opacity: hoveredProduct === product.id ? 0 : 1 }}
-                  transition={{ duration: 0.5 }}
-                />
-                <motion.img
-                  src={product.backImage}
-                  alt={`${product.name} Back`}
-                  className="absolute inset-0 w-full h-full object-cover"
-                  animate={{ opacity: hoveredProduct === product.id ? 1 : 0 }}
-                  transition={{ duration: 0.5 }}
-                />
-                <div className="absolute bottom-4 left-4 text-xs text-[#F6F1EB]/40 uppercase tracking-widest">
-                  Hover to see back
-                </div>
-              </div>
-              
-              <div className="p-8">
-                <span className="text-[#C9A24D] text-sm uppercase tracking-widest">{product.subtitle}</span>
-                <h3 className="font-serif text-2xl mt-2 mb-2">{product.name}</h3>
-                <p className="text-[#C9A24D] text-xl font-light mb-4">${product.price}.00</p>
-                <p className="text-[#F6F1EB]/60 text-sm leading-relaxed mb-6">{product.description}</p>
-                
-                <ul className="space-y-2 mb-8">
-                  {product.features.map((feature, i) => (
-                    <li key={i} className="flex items-center gap-3 text-[#F6F1EB]/70 text-sm">
-                      <Check className="w-3 h-3 text-[#C9A24D]" /> {feature}
-                    </li>
-                  ))}
-                </ul>
-
-                <FancyButton
-                  variant="primary"
-                  onClick={() => handlePurchase(product.name)}
-                  className="w-full"
-                  data-testid={`button-buy-${product.id}`}
-                >
-                  Add to Cart
-                </FancyButton>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="bg-[#050505] border border-white/5 p-12"
+          className="bg-[#050505] border border-white/5 p-12 mb-24"
         >
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
@@ -156,15 +97,78 @@ export default function Shop() {
                 Purchase Now
               </FancyButton>
             </div>
-            
-            <div className="hidden lg:block">
-              <div className="p-8 bg-white/5 italic text-[#F6F1EB]/80 border-l-2 border-[#C9A24D]">
-                "This workbook completely changed how I view my weekends. I reclaimed 15 hours a week just by using the 'No' templates."
-                <span className="block mt-4 text-sm text-[#F6F1EB]/50 not-italic">— Sarah J.</span>
+
+            <div className="flex justify-center lg:justify-end">
+              <div className="w-full max-w-md overflow-hidden border border-white/10 bg-white/5">
+                <img
+                  src={cardImage}
+                  alt="Epix Era card artwork"
+                  className="w-full h-full object-contain"
+                />
               </div>
             </div>
           </div>
         </motion.div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          {products.map((product, index) => (
+            <motion.div
+              key={product.id}
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.2 }}
+              className="bg-[#050505] border border-white/5 overflow-hidden group"
+            >
+              <div
+                className="relative aspect-square overflow-hidden cursor-pointer"
+                onMouseEnter={() => setHoveredProduct(product.id)}
+                onMouseLeave={() => setHoveredProduct(null)}
+              >
+                <motion.img
+                  src={product.frontImage}
+                  alt={`${product.name} Front`}
+                  className="absolute inset-0 w-full h-full object-cover"
+                  animate={{ opacity: hoveredProduct === product.id ? 0 : 1 }}
+                  transition={{ duration: 0.5 }}
+                />
+                <motion.img
+                  src={product.backImage}
+                  alt={`${product.name} Back`}
+                  className="absolute inset-0 w-full h-full object-cover"
+                  animate={{ opacity: hoveredProduct === product.id ? 1 : 0 }}
+                  transition={{ duration: 0.5 }}
+                />
+                <div className="absolute bottom-4 left-4 text-xs text-[#F6F1EB]/40 uppercase tracking-widest">
+                  Hover to see back
+                </div>
+              </div>
+
+              <div className="p-8">
+                <span className="text-[#C9A24D] text-sm uppercase tracking-widest">{product.subtitle}</span>
+                <h3 className="font-serif text-2xl mt-2 mb-2">{product.name}</h3>
+                <p className="text-[#C9A24D] text-xl font-light mb-4">${product.price}.00</p>
+                <p className="text-[#F6F1EB]/60 text-sm leading-relaxed mb-6">{product.description}</p>
+
+                <ul className="space-y-2 mb-8">
+                  {product.features.map((feature, i) => (
+                    <li key={i} className="flex items-center gap-3 text-[#F6F1EB]/70 text-sm">
+                      <Check className="w-3 h-3 text-[#C9A24D]" /> {feature}
+                    </li>
+                  ))}
+                </ul>
+
+                <FancyButton
+                  variant="primary"
+                  onClick={() => handlePurchase(product.name)}
+                  className="w-full"
+                  data-testid={`button-buy-${product.id}`}
+                >
+                  Add to Cart
+                </FancyButton>
+              </div>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </div>
   );
