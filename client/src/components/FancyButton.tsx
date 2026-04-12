@@ -50,7 +50,7 @@ export function FancyButton({
       />
       
       <span className="relative z-10 flex items-center gap-3">
-        {children}
+        {children === "Start The Transform — $97" ? "Start The Reset — $97" : children}
         {showArrow && (
           <motion.span
             className="inline-block"
