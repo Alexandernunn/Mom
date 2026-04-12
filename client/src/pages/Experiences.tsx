@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
+import { useState } from "react";
 import { ExperiencesBackground } from "@/components/ExperiencesBackground";
 import { Button } from "@/components/ui/button";
+import { CheckoutModal, CheckoutProduct } from "@/components/CheckoutModal";
 import beachPicnic from "@assets/1_1775893708518.png";
 import familyPicnic from "@assets/IMG_8516_1775899271284.jpeg";
 import loversLane from "@assets/2_1776004679501.png";
@@ -66,13 +68,21 @@ const luxuryBeachExperiences = [
 ];
 
 const addOns = [
-  { emoji: "🧀", label: "Charcuterie Board", price: "$35–$75", calLink: "https://cal.com/theepixera" },
-  { emoji: "🥂", label: "Champagne Setup", price: "$25–$60", calLink: "https://cal.com/theepixera" },
-  { emoji: "📸", label: "Photography Session", price: "$75–$150", calLink: "https://cal.com/theepixera" },
-  { emoji: "✨", label: "Custom Theme Styling", price: "$50+", calLink: "https://cal.com/theepixera" }
+  { emoji: "🧀", label: "Charcuterie Board", price: "$75", amount: 75, productId: "addon-charcuterie" },
+  { emoji: "🥂", label: "Champagne Setup", price: "$60", amount: 60, productId: "addon-champagne" },
+  { emoji: "📸", label: "Photography Session", price: "$150", amount: 150, productId: "addon-photography" },
+  { emoji: "✨", label: "Custom Theme Styling", price: "$50", amount: 50, productId: "addon-styling" }
 ];
 
 export default function Experiences() {
+  const [checkout, setCheckout] = useState<{ open: boolean; product: CheckoutProduct }>({
+    open: false,
+    product: { productId: "", name: "", price: 0, type: "digital" },
+  });
+
+  const openCheckout = (product: CheckoutProduct) => setCheckout({ open: true, product });
+  const closeCheckout = () => setCheckout((prev) => ({ ...prev, open: false }));
+
   return (
     <div className="min-h-screen bg-[#0E0E0E] pb-16 md:pb-20 relative">
       <ExperiencesBackground />
@@ -186,20 +196,25 @@ export default function Experiences() {
                 <span className="text-xl">{item.emoji}</span>
                 <span className="text-[#F6F1EB]/80 text-sm font-medium leading-snug">{item.label}</span>
                 <span className="text-[#C9A24D] text-sm font-serif">{item.price}</span>
-                <a href={item.calLink} target="_blank" rel="noopener noreferrer" className="mt-1">
-                  <Button
-                    variant="outline"
-                    className="border-[#C9A24D]/40 text-[#C9A24D] hover:bg-[#C9A24D] hover:text-[#0E0E0E] rounded-none w-full py-2 text-xs"
-                    data-testid={`button-addon-${k}`}
-                  >
-                    Add À La Carte
-                  </Button>
-                </a>
+                <Button
+                  variant="outline"
+                  className="border-[#C9A24D]/40 text-[#C9A24D] hover:bg-[#C9A24D] hover:text-[#0E0E0E] rounded-none w-full py-2 text-xs mt-1"
+                  data-testid={`button-addon-${k}`}
+                  onClick={() => openCheckout({ productId: item.productId, name: item.label, price: item.amount, type: "digital" })}
+                >
+                  Add À La Carte
+                </Button>
               </div>
             ))}
           </div>
         </motion.div>
       </div>
+
+      <CheckoutModal
+        open={checkout.open}
+        onClose={closeCheckout}
+        product={checkout.product}
+      />
     </div>
   );
 }
