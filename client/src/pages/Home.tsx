@@ -238,16 +238,8 @@ export default function Home() {
       </section>
 
       {/* CTA Banner */}
-      <section className="relative overflow-hidden border-y border-[#C9A24D]/20 bg-gradient-to-br from-[#C9A24D]/10 via-transparent to-[#6B0F1A]/10">
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            backgroundImage: "linear-gradient(rgba(255,255,255,0.012) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.012) 1px, transparent 1px)",
-            backgroundSize: "52px 52px",
-            maskImage: "linear-gradient(to bottom, rgba(0,0,0,0.5), transparent)"
-          }}
-        />
-        <div className="container max-w-3xl mx-auto px-6 py-28 text-center relative z-10">
+      <section className="bg-[#0E0E0E]">
+        <div className="container max-w-3xl mx-auto px-6 py-28 text-center">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
