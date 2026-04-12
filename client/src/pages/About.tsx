@@ -1,25 +1,15 @@
 import { motion } from "framer-motion";
-import { FaultyTerminalBackground } from "@/components/FaultyTerminalBackground";
-import { LiquidEther } from "@/components/LiquidEther";
-import portraitImg from "@assets/1_1775891416699.jpg";
+import { useLocation } from "wouter";
+import { Link } from "wouter";
+import { FancyButton } from "@/components/FancyButton";
+import portraitImg from "@assets/88A518D3-7625-49B7-98A2-1C5F1B5906B1_1775914363475.png";
+import { ApplicationDialog } from "@/components/ApplicationDialog";
 
 export default function About() {
-  return (
-    <div className="relative overflow-hidden min-h-screen bg-[#0E0E0E]">
-      <LiquidEther
-        className="absolute inset-0 z-0"
-        colors={['#C9A24D', '#1a6b8a', '#0E0E0E']}
-        autoDemo={true}
-        autoSpeed={0.5}
-        autoIntensity={2.2}
-        mouseForce={20}
-        cursorSize={120}
-        resolution={0.5}
-        BFECC={true}
-        style={{ pointerEvents: 'none' }}
-      />
+  const [, setLocation] = useLocation();
 
-      {/* Header section with WebGL background */}
+  return (
+    <div className="min-h-screen bg-[#0E0E0E] pt-28">
       <section className="relative pt-40 pb-24 bg-[#0E0E0E]">
         <div className="container max-w-4xl mx-auto px-6 relative z-10">
           <motion.div
@@ -36,7 +26,6 @@ export default function About() {
         </div>
       </section>
 
-      {/* Body content */}
       <div className="container max-w-4xl mx-auto px-6 pb-20 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12">
           <div className="md:col-span-5">
@@ -60,10 +49,12 @@ export default function About() {
               My work is dedicated to the woman who is ready to stop performing and start living. We don't just fix your schedule; we redesign your entire relationship with existence.
             </p>
 
-            <p className="font-serif text-lg text-[#F6F1EB]/80 italic">XoXo&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Nichole</p>
-
             <div className="pt-8 border-t border-white/10">
-              <h3 className="font-serif text-2xl text-white mb-2">Join me in the arena.</h3>
+              <div className="font-serif text-lg text-[#F6F1EB]/80 italic leading-none">
+                <div>XoXo</div>
+                <div className="mt-1">Nichole</div>
+              </div>
+              <h3 className="font-serif text-2xl text-white mb-2 mt-6">Join me in the arena.</h3>
               <p className="text-sm text-[#F6F1EB]/60">Founder, The Epix Era™</p>
             </div>
           </div>
