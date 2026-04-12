@@ -52,12 +52,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Intro Strip — Reset / Travel / Thrive */}
+      {/* Intro Strip — Transform / Travel / Thrive */}
       <section className="bg-[#0E0E0E] border-y border-[#C9A24D]/15">
         <div className="container max-w-5xl mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#C9A24D]/15">
             {[
-              { word: "Reset", desc: "For women ready to reinvent" },
+              { word: "Transform", desc: "For women ready to reinvent" },
               { word: "Travel", desc: "For women craving freedom and expansion" },
               { word: "Thrive", desc: "For women choosing their next era on purpose" }
             ].map(({ word, desc }, i) => (
@@ -77,7 +77,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Epix Era Reset — framework */}
+      {/* Epix Era Transform — framework */}
       <section className="py-32 bg-[#0E0E0E]">
         <div className="container max-w-5xl mx-auto px-6">
           <motion.div
@@ -86,10 +86,10 @@ export default function Home() {
             viewport={{ once: true }}
             className="mb-16"
           >
-            <span className="block text-[#C9A24D] uppercase tracking-[0.3em] text-sm mb-4">Epix Era Reset</span>
-            <h2 className="font-serif text-4xl md:text-5xl mb-4">Your reset is not random.<br /><span className="italic text-[#F6F1EB]/70">It is intentional rebuilding.</span></h2>
+            <span className="block text-[#C9A24D] uppercase tracking-[0.3em] text-sm mb-4">Epix Era Transform</span>
+            <h2 className="font-serif text-4xl md:text-5xl mb-4">Your transform is not random.<br /><span className="italic text-[#F6F1EB]/70">It is intentional rebuilding.</span></h2>
             <p className="text-[#F6F1EB]/55 max-w-xl leading-relaxed">
-              The Epix Era Reset is for women who are ready to release what no longer fits, shift their internal world, and create a more powerful external life.
+              The Epix Era Transform is for women who are ready to release what no longer fits, shift their internal world, and create a more powerful external life.
             </p>
           </motion.div>
 
@@ -102,7 +102,7 @@ export default function Home() {
               viewport={{ once: true }}
               className="border border-[#C9A24D]/20 bg-white/[0.025] p-8"
             >
-              <h3 className="font-serif text-2xl mb-6">What a Reset helps you do</h3>
+              <h3 className="font-serif text-2xl mb-6">What a Transform helps you do</h3>
               <ul className="space-y-4">
                 {[
                   "Clarity on your next chapter",
@@ -156,7 +156,7 @@ export default function Home() {
           <div className="text-center mt-16">
             <Link href="/shop">
               <FancyButton variant="gold" showArrow data-testid="button-start-reset">
-                Start The Reset — $97
+                Start The Transform — $97
               </FancyButton>
             </Link>
           </div>
@@ -262,7 +262,7 @@ export default function Home() {
               <ApplicationDialog
                 trigger={
                   <FancyButton variant="gold" showArrow data-testid="button-cta-begin">
-                    Begin Your Reset
+                    Begin Your Transform
                   </FancyButton>
                 }
               />

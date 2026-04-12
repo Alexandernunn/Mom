@@ -25,7 +25,7 @@ const coachingOffers = [
   },
   {
     id: 2,
-    label: "Mindset Reset",
+    label: "Mindset Transform",
     title: "Mindset Shift Call",
     price: "$75",
     duration: "30 minutes",
